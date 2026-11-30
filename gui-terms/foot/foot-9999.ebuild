@@ -47,7 +47,7 @@ DEPEND="
 RDEPEND="
 	${COMMON_DEPEND}
 	|| (
-		~gui-apps/foot-terminfo-${PV}
+		~gui-terms/foot-terminfo-${PV}
 		>=sys-libs/ncurses-6.3[-minimal]
 	)
 	utempter? ( sys-libs/libutempter )
@@ -55,6 +55,7 @@ RDEPEND="
 BDEPEND="
 	man? ( app-text/scdoc )
 	dev-util/wayland-scanner
+	sys-libs/ncurses
 	verify-sig? ( sec-keys/openpgp-keys-dnkl )
 "
 
