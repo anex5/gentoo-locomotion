@@ -4,13 +4,13 @@
 EAPI=8
 
 # Using Gentoos firefox patches as system libraries and lto are quite nice
-FIREFOX_PATCHSET="firefox-160-patches-02.tar.xz"
+FIREFOX_PATCHSET="firefox-161-patches-01.tar.xz"
 
 LLVM_COMPAT=( 22 23 )
 
 # This will also filter rust versions that don't match LLVM_COMPAT in the non-clang path; this is fine.
 RUST_NEEDS_LLVM=1
-RUST_MIN_VER=1.91.0
+RUST_MIN_VER=1.95.0
 
 PYTHON_COMPAT=( python3_{12..15} )
 PYTHON_REQ_USE="ncurses,sqlite,ssl"
@@ -842,6 +842,7 @@ pkg_setup() {
 	if use system-python-libs; then
 		ewarn "Ensure the system python libraries is consistent by running pip check."
 		ewarn "If pip detects any problem, portage will refuse to install this package."
+		ewarn "If browser tab randomly crashes then try to rebuild it with vendored python libs."
 	fi
 }
 
@@ -1746,7 +1747,6 @@ src_configure() {
 	mozconfig_add_options_ac '' --disable-address-sanitizer-reporter
 
 	mozconfig_add_options_ac '' --disable-callgrind
-	mozconfig_add_options_ac '' --disable-crashreporter
 
 	mozconfig_add_options_ac '' --disable-debug
 	mozconfig_add_options_ac '' --disable-debug-js-modules
