@@ -15,16 +15,13 @@ if [[ ${PV} == *9999* ]]; then
 else
 	SRC_URI="https://codeberg.org/dnkl/foot/releases/download/${PV}/${P}.tar.gz -> ${P}.cb.tar.gz
 	verify-sig? ( https://codeberg.org/dnkl/foot/releases/download/${PV}/${P}.tar.gz.sig )"
-	KEYWORDS="~amd64 ~arm64 ~arm ~x86"
+	KEYWORDS="~amd64 ~arm64 ~arm ~ppc64 ~riscv ~x86"
 fi
 
 IUSE="+grapheme-clustering +completions ime lto man pgo systemd test themes utempter verify-sig"
 LICENSE="MIT"
 SLOT="0"
-RESTRICT="
-	!test? ( test )
-	mirror
-"
+RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="
 	dev-libs/wayland
@@ -33,7 +30,6 @@ COMMON_DEPEND="
 	media-libs/fontconfig
 	x11-libs/libxkbcommon
 	x11-libs/pixman
-	systemd? ( sys-apps/systemd:= )
 	grapheme-clustering? (
 		dev-libs/libutf8proc:=[-cjk]
 		media-libs/fcft[harfbuzz]
@@ -88,7 +84,8 @@ src_prepare() {
 
 src_configure() {
 	local emesonargs=(
-		-Dterminfo=disabled
+		-Dterminfo=enabled
+		-Dterminfo-base-name=foot-extra
 		$(meson_feature man docs)
 		$(meson_feature grapheme-clustering)
 		$(meson_use test tests)

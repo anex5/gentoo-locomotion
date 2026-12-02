@@ -28,7 +28,7 @@ else
 fi
 
 IUSE="+asm cpu_flags_x86_sse2 debug doc fips +icu inspector +lief +jit \
-lto lld man mold +npm pax-kernel pointer-compression +snapshot +ssl \
+lto lld man mold +npm pax-kernel pointer-compression +quic +snapshot +ssl \
 system-icu +system-ssl +system-lief +temporal test v8-sandbox"
 REQUIRED_USE="
 	^^ ( mold lld )
@@ -54,10 +54,10 @@ COMMON_DEPEND=">=app-arch/brotli-1.2.1:=
 	>=dev-cpp/ada-4.0.0:=
 	>=dev-cpp/simdutf-9.2.1-r1:=
 	>=dev-libs/libuv-1.52.1:=
-	>=dev-libs/simdjson-5.0.3:=
+	>=dev-libs/simdjson-5.1.1:=
 	>=net-dns/c-ares-1.34.9:=
-	>=net-libs/nghttp2-1.70.0:=
-	>=net-libs/nghttp3-1.18.0:=
+	>=net-libs/nghttp2-1.71.0:=
+	>=net-libs/nghttp3-1.19.0:=
 	virtual/zlib:=
 	system-icu? ( >=dev-libs/icu-78:= )
 	system-lief? (
@@ -66,7 +66,7 @@ COMMON_DEPEND=">=app-arch/brotli-1.2.1:=
 	)
 	ssl? (
 		system-ssl? (
-			>=net-libs/ngtcp2-1.25.0:=
+			>=net-libs/ngtcp2-1.26.0:=
 			>=dev-libs/openssl-3.5.9:0=
 		)
 		!system-ssl? ( >=net-libs/ngtcp2-1.25.0:=[-gnutls] )
@@ -107,9 +107,9 @@ PATCHES=(
 	"${FILESDIR}/${PN}-26.12.0-v8-climits.patch"
 	"${FILESDIR}/${PN}-26.11.1-add-missing-funcational-inc.patch"
 	"${FILESDIR}/${PN}-26.10.0-x86-SSE2-fix.patch"
-	"${FILESDIR}/${PN}-26.10.0-simdutf-use-system-header.patch"
+	"${FILESDIR}/${PN}-26.14.0-simdutf-use-system-header.patch"
 	"${FILESDIR}/${PN}-12.22.5-shared_c-ares_nameser_h.patch"
-	"${FILESDIR}"/${PN}-26.11.1-include-EACCES-in-mkdir-test.patch
+	"${FILESDIR}/${PN}-26.11.1-include-EACCES-in-mkdir-test.patch"
 	"${FILESDIR}/${PN}-22.2.0-global-npm-config.patch"
 	"${FILESDIR}/${PN}-26.2.0-lto-update.patch"
 	"${FILESDIR}/${PN}-19.3.0-v8-oflags.patch"
@@ -361,6 +361,7 @@ src_configure() {
 		use pointer-compression && myconf+=( --experimental-enable-pointer-compression )
 	fi
 	! use temporal && myconf+=( --v8-disable-temporal-support )
+	use quic && myconf+=( --experimental-quic )
 	use v8-sandbox && myconf+=( --experimental-pointer-compression-shared-cage )
 	if use kernel_linux && linux_chkconfig_present "TRANSPARENT_HUGEPAGE" ; then
 		myconf+=( --v8-enable-hugepage )
