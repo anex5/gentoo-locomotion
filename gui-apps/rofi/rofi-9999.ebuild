@@ -18,14 +18,15 @@ else
 	MY_PV="${PV/_/-}"
 	LIBGWATER_COMMIT="d86f9903efb9c490c0e3b0316d7f2da5b5a5632c"
 	LIBNKUTILS_COMMIT="d436ee7a35eae0a6f926f375727bb3f99bc285f4"
-	ROFI_COMMIT="f30560ff95264ba3f897c71987ea0c8ffa0b0585"
+	#ROFI_COMMIT="f30560ff95264ba3f897c71987ea0c8ffa0b0585"
+	# https://github.com/davatorium/rofi/archive/${ROFI_COMMIT}.tar.gz -> ${P}-${COMMIT}.gh.tar.gz
 	SRC_URI="
-		https://github.com/davatorium/rofi/archive/${ROFI_COMMIT}.tar.gz -> ${P}-${COMMIT}.gh.tar.gz
+		https://github.com/davatorium/rofi/archive/${PV}.tar.gz -> ${P}.gh.tar.gz
 		https://github.com/sardemff7/libgwater/archive/${LIBGWATER_COMMIT}.tar.gz -> libgwater-${LIBGWATER_COMMIT}.gh.tar.gz
 		https://github.com/sardemff7/libnkutils/archive/${LIBNKUTILS_COMMIT}.tar.gz -> libnkutils-${LIBNKUTILS_COMMIT}.gh.tar.gz
 	"
 	KEYWORDS="~amd64 ~x86 ~arm ~arm64"
-	S=${WORKDIR}/${PN}-${ROFI_COMMIT}
+	#S=${WORKDIR}/${PN}-${ROFI_COMMIT}
 	RESTRICT="mirror"
 fi
 

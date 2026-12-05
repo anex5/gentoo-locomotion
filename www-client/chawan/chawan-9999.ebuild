@@ -12,9 +12,9 @@ if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://git.sr.ht/~bptato/chawan"
 else
-	SRC_URI="https://git.sr.ht/~bptato/chawan/archive/v${PV}.tar.gz -> ${P}.srht.tar.gz"
+	SRC_URI="https://git.sr.ht/~bptato/chawan/archive/v${PV}.tar.gz -> ${P}.tar.gz"
+	S="${WORKDIR}/${PN}-v${PV}"
 	KEYWORDS="amd64 arm64 arm x86"
-	S=${WORKDIR}/${PN}-v${PV}
 fi
 
 LICENSE="Unlicense"
@@ -101,7 +101,7 @@ src_configure(){
 		gcc.cpp.options.debug:"${CXXFLAGS}"
 		gcc.cpp.options.always:"${CPPFLAGS}"
 		gcc.cpp.options.linker:"${LDFLAGS}"
-	EOF
+		EOF
 	default
 }
 
