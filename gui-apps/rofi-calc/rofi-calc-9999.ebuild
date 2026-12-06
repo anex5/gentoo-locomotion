@@ -12,11 +12,10 @@ if [[ ${PV} = *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/svenstaro/rofi-calc.git"
 	EGIT_SUBMODULES=()
-	KEYWORDS=""
 else
 	COMMIT="42e67748c7a647526a5d35b0bdf7adcd1f9c3025"
 	SRC_URI="https://github.com/svenstaro/rofi-calc/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="~amd64 ~x86 ~arm ~arm64"
+	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 	S="${WORKDIR}/${PN}-${COMMIT}"
 fi
 

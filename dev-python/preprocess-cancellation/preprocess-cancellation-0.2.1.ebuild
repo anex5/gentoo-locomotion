@@ -4,14 +4,14 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=poetry
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit distutils-r1
 
 DESCRIPTION="GCode processor to add klipper cancel-object markers"
-HOMEPAGE="https://github.com/kageurufu/cancelobject-preprocessor"
+HOMEPAGE="https://github.com/kageurufu/preprocess_cancellation"
 
-SRC_URI="https://github.com/kageurufu/cancelobject-preprocessor/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
+SRC_URI="https://github.com/kageurufu/preprocess_cancellation/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 S="${WORKDIR}/${P/-/_}"
 LICENSE="GPL-3"

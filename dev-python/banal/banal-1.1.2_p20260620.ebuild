@@ -9,19 +9,18 @@ DISTUTILS_USE_PEP517=hatchling
 
 inherit distutils-r1
 
-DESCRIPTION="Commons of banal micro-functions for Python."
+DESCRIPTION="Commons of banal micro-functions for Python"
 HOMEPAGE="
 	https://pypi.org/project/banal/
 	https://github.com/pudo/banal/
 "
-COMMIT="d682c22187b498c2f67d78453e84ddc29663c198"
+COMMIT="31f1d3ec182be1888ecde2edcbd2f21dd8c1fd4a"
 SRC_URI="https://github.com/pudo/banal/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.tar.gz"
-
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~x86"
-IUSE+="test"
+IUSE="test"
 RESTRICT="
 	mirror
 	!test? ( test )

@@ -3,10 +3,10 @@
 
 EAPI=8
 
-LLVM_COMPAT=( {20..23} )
+LLVM_COMPAT=( {21..23} )
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit cmake dot-a llvm-r2 multiprocessing python-any-r1 toolchain-funcs
+inherit cmake dot-a llvm-r1 multiprocessing python-any-r1 toolchain-funcs
 
 DESCRIPTION="Intel SPMD Program Compiler"
 HOMEPAGE="
@@ -28,7 +28,10 @@ fi
 LICENSE="BSD BSD-2 UoI-NCSA"
 SLOT="0"
 IUSE="doc examples javascript gpu openmp test utils xe"
-RESTRICT="!test? ( test ) mirror"
+RESTRICT="
+	!test? ( test )
+	mirror
+"
 
 DEPEND="
 	$(llvm_gen_dep '
@@ -53,6 +56,10 @@ BDEPEND="
 	${PYTHON_DEPS}
 "
 
+PATCHES=(
+	"${FILESDIR}/0001-CMakeLists.txt-link-with-libclang-cpp-library-instea.patch"
+)
+
 DOCS=( README.md "${S}"/docs/{ReleaseNotes.txt,faq.rst,ispc.rst,perf.rst,perfguide.rst} )
 
 pkg_pretend() {
@@ -61,7 +68,7 @@ pkg_pretend() {
 
 pkg_setup() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
-	llvm-r2_pkg_setup
+	llvm-r1_pkg_setup
 	python-any-r1_pkg_setup
 }
 
@@ -69,8 +76,8 @@ src_prepare() {
 	# drop -Werror
 	sed -e 's/-Werror//' -i CMakeLists.txt || die
 
-	# Build with clang 23.1.0
-	sed -e 's/230000/230100/' -i src/ispc_version.h || die
+	# Build with clang 23.7.0
+	# sed -e 's/230000/230700/' -i src/ispc_version.h || die
 
 	# fix path for dot binary
 	if use doc; then

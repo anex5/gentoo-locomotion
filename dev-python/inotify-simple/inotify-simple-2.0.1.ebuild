@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 DISTUTILS_USE_PEP517=setuptools
 
@@ -19,11 +19,10 @@ HOMEPAGE="
 
 LICENSE="BSD-2"
 SLOT="0"
-KEYWORDS="~amd64 ~arm64 ~mips ~x86 ~arm"
+KEYWORDS="~amd64 ~arm ~arm64 ~mips ~x86"
 
-RDEPEND="${PYTHON_DEPS}
-"
+RDEPEND="${PYTHON_DEPS}"
+
+S="${WORKDIR}/${MY_PN}-${PV}"
 
 RESTRICT="mirror"
-
-S=${WORKDIR}/${MY_PN}-${PV}

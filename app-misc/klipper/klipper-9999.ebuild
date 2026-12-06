@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit python-single-r1 systemd toolchain-funcs
 
@@ -12,12 +12,11 @@ if [[ ${PV} = *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/Klipper3d/${PN}"
 	EGIT_BRANCH="master"
-	KEYWORDS=""
 else
-	COMMIT="c707dd19214709dc23684b254a68e3bf69e4cfb3"
-	SRC_URI="https://github.com/Klipper3d/${PN}/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz
+	COMMIT="c9559fa04ec6b11fb1a9a1610903546319fcf310"
+	SRC_URI="https://github.com/Klipper3d/klipper/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz
 	dict? ( https://github.com/Klipper3d/klipper/files/7491378/klipper-dict-20211106.tar.gz )"
-	KEYWORDS="~amd64 ~x86 ~arm ~arm64"
+	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 	S="${WORKDIR}/${PN}-${COMMIT}"
 fi
 
@@ -52,7 +51,7 @@ RESTRICT="mirror"
 DOCS=( COPYING )
 
 PATCHES=(
-	${FILESDIR}/ecf4266cc71f52045460c4021fdd7b971f119562.patch
+	"${FILESDIR}/ecf4266cc71f52045460c4021fdd7b971f119562.patch"
 	#${FILESDIR}/klipper-fix-arm-firmware-build.patch
 )
 
@@ -136,8 +135,8 @@ src_install() {
 	if use firmware; then
 		doins -r src Makefile
 	fi
-	dodir /usr/libexec/${PN}
-	dosym "/usr/$(get_libdir)/${PN}/klippy" "/usr/libexec/${PN}/klippy"
+	dodir "/usr/libexec/${PN}"
+	dosym "klippy" "/usr/libexec/${PN}/klippy"
 	#${EPYTHON} scripts/make_version.py GENTOOLINUX > "/usr/$(get_libdir)/${PN}/klippy/.version"
 
 	if use systemd; then
@@ -146,14 +145,14 @@ src_install() {
 		newinitd "${FILESDIR}/${PN}.initd" "${PN}"
 	fi
 
-	dodir /etc/${PN}
-	keepdir /etc/${PN}
+	dodir "/etc/${PN}"
+	keepdir "/etc/${PN}"
 
-	dodir /var/spool/${PN}/virtual_sdcard
-	keepdir /var/spool/${PN}/virtual_sdcard
+	dodir "/var/spool/${PN}/virtual_sdcard"
+	keepdir "/var/spool/${PN}/virtual_sdcard"
 
-	fperms 0755 /var/spool/${PN}/virtual_sdcard
-	fowners -R ${PN}:${PN} /usr/$(get_libdir)/${PN} /var/spool/${PN} /etc/${PN}
+	fperms 0755 "/var/spool/${PN}/virtual_sdcard"
+	fowners -R "${PN}":"${PN}" "/usr/$(get_libdir)/${PN}" "/var/spool/${PN}" "/etc/${PN}"
 
 	use systemd || set_config /etc/rc.conf rc_env_allow "KLIPPER_CONFIG KLIPPER_LOG KLIPPER_SOCKET"
 

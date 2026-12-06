@@ -22,8 +22,8 @@ else
 fi
 
 LICENSE="MIT"
-IUSE="test"
 SLOT="0"
+IUSE="test"
 
 BDEPEND="
 	test? ( dev-cpp/gtest )

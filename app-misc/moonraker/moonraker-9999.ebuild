@@ -15,11 +15,10 @@ if [[ ${PV} = *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/Arksine/${PN}"
 	EGIT_BRANCH="master"
-	KEYWORDS=""
 else
-	COMMIT="82bd1af810e8349e89cf4557c7469853036ff581"
+	COMMIT="73e8d797660c157ba5740820bef4238c5537e731"
 	SRC_URI="https://github.com/Arksine/${PN}/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz"
-	KEYWORDS="~amd64 ~x86 ~arm ~arm64 mips"
+	KEYWORDS="~amd64 ~arm ~arm64 ~mips ~x86"
 	S="${WORKDIR}/${PN}-${COMMIT}"
 fi
 

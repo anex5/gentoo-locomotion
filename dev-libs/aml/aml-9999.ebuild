@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,10 +11,9 @@ HOMEPAGE="https://github.com/any1/aml/"
 if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/any1/aml.git"
-	KEYWORDS=""
 else
-	COMMIT=f7e3e84faf9fb3337a71d54217b116af3d07de3a
-	SRC_URI="https://github.com/any1/aml/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
+	COMMIT="77de2e9f1db5fdbc6d981b42d39b356b309f4a75"
+	SRC_URI="https://github.com/any1/aml/archive/${COMMIT}.tar.gz -> ${P}.gh.tar.gz"
 	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc ~riscv ~x86"
 	S=${WORKDIR}/${PN}-${COMMIT}
 fi

@@ -10,7 +10,7 @@ EGIT_REPO_URI="https://github.com/fluidd-core/${PN}"
 EGIT_BRANCH="develop"
 inherit git-r3
 
-S=${WORKDIR}/${P}
+S="${WORKDIR}/${P}"
 
 LICENSE="GPL-3"
 SLOT="0"

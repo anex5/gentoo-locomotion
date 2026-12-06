@@ -15,7 +15,7 @@ else
 	SRC_URI="https://git.sr.ht/~bptato/chawan/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 	S="${WORKDIR}/${PN}-v${PV}"
 	KEYWORDS="amd64 arm arm64 x86"
-	RESTRICT="mirror"
+	RESTRICT="mirror "
 fi
 
 LICENSE="Unlicense"

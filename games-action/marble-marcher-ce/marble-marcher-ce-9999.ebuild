@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Foundation
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -9,10 +9,9 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/WAUthethird/Marble-Marcher-Community-Edition"
 	EGIT_BRANCH="master"
-	KEYWORDS=""
 else
 	SRC_URI="https://github.com/WAUthethird/Marble-Marcher-Community-Edition/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
-	S=${WORKDIR}/Marble-Marcher-Community-Edition-${PV}
+	S="${WORKDIR}/Marble-Marcher-Community-Edition-${PV}"
 	KEYWORDS="~amd64 ~x86"
 fi
 
@@ -23,7 +22,6 @@ HOMEPAGE="https://michaelmoroz.itch.io/mmce"
 
 SLOT="0"
 LICENSE="GPL-2"
-IUSE=""
 
 DEPEND="
 	>=media-libs/libsfml-2.5.1
@@ -44,7 +42,6 @@ DOC_CONTENTS="
 Marble Marcher: Community Edition comes with a wealth of new features and improvements, including performance improvements and graphical enhancements.
 "
 
-
 src_configure() {
 	CMAKE_BUILD_TYPE="Release"
 
@@ -57,14 +54,13 @@ src_install() {
 	cmake_src_install
 
 	local MMCE_HOME="/usr/$(get_libdir)/${PN}"
-
 	exeinto "${MMCE_HOME}"
 	insinto "${MMCE_HOME}"
 	doins "${BUILD_DIR}/src/libMarbleMarcherSources.so"
 	echo "#! /bin/sh" > ${MY_PN}-launcher.sh
 	echo "pushd \"${MMCE_HOME}\" > /dev/null && LD_LIBRARY_PATH=\"${MMCE_HOME}\" exec \"./\$(basename \$0)\" \"\$\@\" && popd" >> ${MY_PN}-launcher.sh
 	doexe "${MY_PN}-launcher.sh"
-	dosym "${MMCE_HOME}/${MY_PN}-launcher.sh" /usr/bin/${MY_PN}
+	dosym "${MY_PN}-launcher.sh" /usr/bin/${MY_PN}
 
 	mkdir -p ${D}/usr/share/${PN} || die
 	mv ${D}/home/MMCE/* ${D}/${MMCE_HOME} || die
@@ -79,7 +75,6 @@ Exec=/usr/bin/${MY_PN}
 Categories=Game;
 Terminal=false
 EOF
-
 	readme.gentoo_create_doc
 }
 

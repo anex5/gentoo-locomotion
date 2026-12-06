@@ -13,7 +13,7 @@ LICENSE="GPL-3"
 
 SLOT="0"
 
-KEYWORDS="amd64 arm64 arm mips x86"
+KEYWORDS="amd64 arm arm64 mips x86"
 
 BDEPEND="
 	app-arch/unzip
@@ -30,12 +30,12 @@ src_compile() {
 }
 
 src_install() {
-	dodir /usr/share/${PN}
+	dodir "/usr/share/${PN}"
 	cp -R . "${ED}"/usr/share/"${PN}" || die "Copy files failed"
 
 	insinto /etc/klipper
 	doins "${FILESDIR}/config.json"
-	dosym ../../../etc/klipper/config.json /var/www/${PN}/config.json
+	dosym ../../../etc/klipper/config.json /var/www/"${PN}"/config.json
 
 	insinto /etc/nginx/conf.d
 	doins "${FILESDIR}"/fluidd.conf "${FILESDIR}"/upstreams.conf "${FILESDIR}"/common_vars.conf

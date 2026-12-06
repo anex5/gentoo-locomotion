@@ -17,13 +17,13 @@ else
 		https://codeberg.org/dnkl/fnott/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.cb.tar.gz
 		verify-sig? ( https://codeberg.org/dnkl/fnott/releases/download/${PV//_p*/}/${PN}-${PV//_p*/}.tar.gz.sig )
 	"
-	KEYWORDS="~amd64 ~x86 ~arm ~arm64"
+	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 	S="${WORKDIR}/${PN}"
 fi
 
 LICENSE="MIT ZLIB"
-IUSE="man +completions systemd test"
 SLOT="0"
+IUSE="man +completions systemd test"
 RESTRICT="
 	!test? ( test )
 	mirror

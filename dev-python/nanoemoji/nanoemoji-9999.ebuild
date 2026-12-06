@@ -3,17 +3,18 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 DISTUTILS_USE_PEP517=setuptools
+SETUPTOOLS_SCM_PRETEND_VERSION="${PV%_*}"
 inherit distutils-r1
 if [[ -z ${PV%%*9999} ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/googlefonts/${PN}.git"
 else
-	COMMIT="237db784172116c44d0e829c43388c846d280128"
+	COMMIT="0c09f7bc76bf92588e8e2edd68d06c900488c293"
 	SRC_URI="http://github.com/googlefonts/${PN}/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
 	RESTRICT="mirror"
-	KEYWORDS="~amd64 ~x86 ~arm64 ~arm"
+	KEYWORDS="~amd64 ~arm64 ~arm ~x86"
 	S="${WORKDIR}/${PN}-${COMMIT}"
 fi
 
@@ -22,7 +23,6 @@ HOMEPAGE="https://github.com/googlefonts/${PN}"
 
 LICENSE="Apache-2.0"
 SLOT="0"
-IUSE=""
 
 DEPEND="
 	dev-python/absl-py[${PYTHON_USEDEP}]
@@ -45,7 +45,3 @@ PATCHES=(
 	"${FILESDIR}"/a205dfd.patch
 )
 distutils_enable_tests pytest
-
-pkg_setup() {
-	[[ -n ${PV%%*9999} ]] && export SETUPTOOLS_SCM_PRETEND_VERSION="${PV%_*}"
-}
