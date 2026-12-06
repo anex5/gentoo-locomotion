@@ -381,8 +381,8 @@ PATCHES=(
 	#"${FILESDIR}/${PN}-4.11.0-cmake-CMP0177.patch"
 
 	#"${FILESDIR}/${PN}-4.11.0-qt-6.9.patch" # https://github.com/opencv/opencv/issues/27223
-	"${FILESDIR}/${PN}-5.0.0-dnn-restore-caffe-proto.patch"
-	"${FILESDIR}/${PN}-5.0.0-ffmpeg9-avcodec-removed-fields.patch"
+	"${FILESDIR}/${PN}-5.1.0-dnn-restore-caffe-proto.patch"
+	#"${FILESDIR}/${PN}-5.0.0-ffmpeg9-avcodec-removed-fields.patch"
 )
 
 cuda_get_host_compiler() {
@@ -582,7 +582,8 @@ src_prepare() {
 	cmake_src_prepare
 
 	# TotalSizeViolation limit.
-	xz -dc "${FILESDIR}/${P}-dnn-caffe.proto.xz" \
+	mkdir -p ${S}/modules/dnn/src/caffe
+	xz -dc "${FILESDIR}/${PN}-5.0.0-dnn-caffe.proto.xz" \
 		> "${S}/modules/dnn/src/caffe/opencv-caffe.proto" || die
 
 	sed \
