@@ -6,7 +6,7 @@ EAPI=9
 DESCRIPTION="TUI web browser; supports CSS, images, JavaScript, and multiple web protocols"
 HOMEPAGE="https://chawan.net"
 
-inherit flag-o-matic toolchain-funcs multiprocessing
+inherit flag-o-matic toolchain-funcs multiprocessing optfeature
 
 if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
@@ -14,12 +14,13 @@ if [[ ${PV} == *9999* ]]; then
 else
 	SRC_URI="https://git.sr.ht/~bptato/chawan/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 	S="${WORKDIR}/${PN}-v${PV}"
-	KEYWORDS="amd64 arm64 arm x86"
+	KEYWORDS="amd64 arm arm64 x86"
+	RESTRICT="mirror"
 fi
 
 LICENSE="Unlicense"
 SLOT="0"
-IUSE="man lto static-libs"
+IUSE="man lto static-libs test"
 
 DEPEND="
 	sys-libs/ncurses:=[unicode(+),static-libs?]
@@ -38,7 +39,7 @@ BDEPEND="
 	virtual/pandoc
 "
 
-RESTRICT="mirror"
+RESTRICT+="!test? ( test )"
 
 QA_PRESTRIPPED="
 usr/libexec/chawan/nc

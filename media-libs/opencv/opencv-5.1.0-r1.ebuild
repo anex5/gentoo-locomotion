@@ -582,7 +582,7 @@ src_prepare() {
 	cmake_src_prepare
 
 	# TotalSizeViolation limit.
-	mkdir -p ${S}/modules/dnn/src/caffe
+	mkdir -p "${S}/modules/dnn/src/caffe"
 	xz -dc "${FILESDIR}/${PN}-5.0.0-dnn-caffe.proto.xz" \
 		> "${S}/modules/dnn/src/caffe/opencv-caffe.proto" || die
 

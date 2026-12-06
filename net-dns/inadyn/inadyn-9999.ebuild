@@ -14,11 +14,11 @@ if [[ ${PV} == "9999" ]]; then
 	EGIT_BRANCH="master"
 else
 	SRC_URI="https://github.com/troglobit/${PN}/releases/download/v${PV}/${P}.tar.xz"
+	KEYWORDS="~amd64 ~arm ~arm64 ~mips ~x86"
 fi
 
 LICENSE="|| ( GPL-2 GPL-3 )"
 SLOT="0"
-KEYWORDS="~amd64 ~arm ~arm64 ~x86 ~mips"
 IUSE="systemd man"
 
 BDEPEND="
@@ -40,17 +40,17 @@ src_compile() {
 }
 
 src_install() {
-	dosbin src/${PN}
+	dosbin "src/${PN}"
 	use man && doman "man/${PN}.8" "man/${PN}.conf.5"
 
-	newinitd "${FILESDIR}"/${PN}.initd inadyn
+	newinitd "${FILESDIR}/${PN}.initd" inadyn
 	if use "systemd"; then
 		systemd_dounit "${PN}.service"
 		systemd_enable_service "system-services.target" "${PN}.service"
 	fi
 
 	insinto /etc
-	doins ${S}/examples/inadyn.conf
+	doins "${S}/examples/inadyn.conf"
 }
 
 pkg_postinst() {

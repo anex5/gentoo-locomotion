@@ -12,7 +12,7 @@ if [[ "${PV}" == "9999" ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://codeberg.org/dnkl/fnott.git"
 else
-	COMMIT="cd31aa61ac9080b00bd42b9afaf9d1741cfe4431"
+	COMMIT="b81eeaaedb76395abc46ea0874309e386059bf50"
 	SRC_URI="
 		https://codeberg.org/dnkl/fnott/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.cb.tar.gz
 		verify-sig? ( https://codeberg.org/dnkl/fnott/releases/download/${PV//_p*/}/${PN}-${PV//_p*/}.tar.gz.sig )
@@ -21,8 +21,8 @@ else
 	S="${WORKDIR}/${PN}"
 fi
 
-IUSE="man +completions systemd test"
 LICENSE="MIT ZLIB"
+IUSE="man +completions systemd test"
 SLOT="0"
 RESTRICT="
 	!test? ( test )
@@ -31,7 +31,6 @@ RESTRICT="
 
 RDEPEND="
 	dev-libs/wayland
-	<media-libs/fcft-4.0.0
 	>=media-libs/fcft-3.0.0
 	media-libs/fontconfig
 	media-libs/freetype
@@ -84,7 +83,7 @@ src_install() {
 	local DOCS=( CHANGELOG.md README.md )
 	meson_src_install
 
-	#rm -r "${ED}"/usr/share/doc/"${PN}" || die
+	rm -r "${ED}"/usr/share/doc/"${PN}"
 
 	if use systemd; then
 		systemd_douserunit systemd/${PN}.service

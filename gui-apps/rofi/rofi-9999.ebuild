@@ -27,7 +27,7 @@ else
 	"
 	KEYWORDS="~amd64 ~x86 ~arm ~arm64"
 	#S=${WORKDIR}/${PN}-${ROFI_COMMIT}
-	RESTRICT="mirror"
+	RESTRICT="mirror "
 fi
 
 LICENSE="MIT"

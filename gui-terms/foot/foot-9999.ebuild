@@ -11,21 +11,19 @@ HOMEPAGE="https://codeberg.org/dnkl/foot"
 if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://codeberg.org/dnkl/foot.git"
-	KEYWORDS="-*"
 else
 	SRC_URI="https://codeberg.org/dnkl/foot/releases/download/${PV}/${P}.tar.gz -> ${P}.cb.tar.gz
 	verify-sig? ( https://codeberg.org/dnkl/foot/releases/download/${PV}/${P}.tar.gz.sig )"
-	KEYWORDS="~amd64 ~arm64 ~arm ~ppc64 ~riscv ~x86"
+	KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
 fi
 
-IUSE="+grapheme-clustering +completions ime lto man pgo systemd test themes utempter verify-sig"
 LICENSE="MIT"
 SLOT="0"
+IUSE="+grapheme-clustering +completions ime lto man pgo systemd test themes utempter verify-sig"
 RESTRICT="!test? ( test )"
 
 COMMON_DEPEND="
 	dev-libs/wayland
-	<media-libs/fcft-4.0.0
 	>=media-libs/fcft-3.3.1
 	media-libs/fontconfig
 	x11-libs/libxkbcommon
@@ -43,7 +41,7 @@ DEPEND="
 RDEPEND="
 	${COMMON_DEPEND}
 	|| (
-		~gui-terms/foot-terminfo-${PV}
+		~gui-terms/foot-terminfo-1.28.0
 		>=sys-libs/ncurses-6.3[-minimal]
 	)
 	utempter? ( sys-libs/libutempter )

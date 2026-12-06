@@ -66,12 +66,10 @@ HOMEPAGE="https://altlinux.space/plafonlinux/NitiVala"
 EGIT_REPO_URI="https://altlinux.space/plafonlinux/NitiVala.git"
 EGIT_CHECKOUT_DIR="${S}/subprojects"
 
-if [[ ${PV} == *9999* ]]; then
-	KEYWORDS=""
-else
+if [[ ${PV} != *9999* ]]; then
 	#EGIT_COMMIT="v${PV//_p/-}"
 	EGIT_COMMIT="0be9e4fd779f5dd1478461003e415ef5144936de"
-	KEYWORDS="~amd64 ~arm64"
+	KEYWORDS="~amd64 ~arm64 ~arm ~x86"
 fi
 
 LICENSE="GPL-3"

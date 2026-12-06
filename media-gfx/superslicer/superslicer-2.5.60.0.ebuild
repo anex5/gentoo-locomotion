@@ -3,7 +3,7 @@
 
 EAPI=8
 
-WX_GTK_VER="3.2-gtk3"
+WX_GTK_VER="3.3-gtk3"
 MY_PN="SuperSlicer"
 SLICER_PROFILES_COMMIT="ca25c7ec55dcc6073da61e39692c321cdb6497dc"
 
@@ -15,11 +15,12 @@ SRC_URI="
 	https://github.com/supermerill/SuperSlicer/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz
 	https://github.com/slic3r/slic3r-profiles/archive/${SLICER_PROFILES_COMMIT}.tar.gz -> ${P}-profiles.tar.gz
 "
+S="${WORKDIR}/${MY_PN}-${PV}"
 
 LICENSE="AGPL-3 Boost-1.0 GPL-2 LGPL-3 MIT"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
-IUSE="debug +gui -step test"
+IUSE="debug +gui step test"
 
 RESTRICT="test mirror"
 
@@ -42,12 +43,11 @@ RDEPEND="
 	media-libs/glew:0=
 	media-libs/libjpeg-turbo:=
 	media-libs/libpng:0=
-	media-libs/qhull:=
 	sci-libs/nlopt
 	sci-libs/opencascade:=
 	sci-mathematics/cgal:=
 	sys-apps/dbus
-	sys-libs/zlib:=
+	virtual/zlib:=
 	gui? (
 		x11-libs/wxGTK:${WX_GTK_VER}[gui?]
 	)
@@ -55,7 +55,7 @@ RDEPEND="
 		sci-libs/opencascade:=[tk]
 	)
 "
-DEPEND="${RDEPEND}
+BDEPEND="${RDEPEND}
 	media-libs/qhull[static-libs]
 "
 
@@ -82,7 +82,6 @@ PATCHES=(
 	"${FILESDIR}/${PN}-2.5.60.0-gcc-14-include-cstdint.patch"
 )
 
-S="${WORKDIR}/${MY_PN}-${PV}"
 
 src_unpack() {
 	default

@@ -91,7 +91,7 @@ src_install() {
 		fi=${f##*,}
 		doins "${fn}"
 		#chmod 0755 "${f}"
-		dosym "/usr/libexec/${PN}/${fn}" "/usr/bin/${fn}"
+		dosym "${fn}" "/usr/bin/${fn}"
 		if use shortcuts; then
 			n="${fn##*urd-}"
 			gn="${n/-/ }"

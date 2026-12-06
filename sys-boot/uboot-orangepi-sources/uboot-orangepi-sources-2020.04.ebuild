@@ -1,4 +1,4 @@
-# Copyright 2022 Gentoo Authors
+# Copyright 2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -15,7 +15,6 @@ LICENSE="MIT GPL-2"
 SLOT="0"
 KEYWORDS="arm arm64"
 
-DEPEND=""
 RDEPEND="${DEPEND}"
 BDEPEND="
 	sys-devel/bc

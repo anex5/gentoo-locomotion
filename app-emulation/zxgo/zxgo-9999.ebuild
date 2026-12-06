@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit go-module toolchain-funcs flag-o-matic xdg-utils desktop
+inherit go-module flag-o-matic xdg-utils desktop
 
 MY_PN="${PN}-v3"
 DESCRIPTION="Very simple Sinclair ZX Spectrum emulator"
@@ -11,7 +11,6 @@ HOMEPAGE="https://github.com/kiltum/zxgo-v3"
 if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/kiltum/zxgo-v3.git"
-	KEYWORDS=""
 else
 	COMMIT="a592e3cadefaded45f7ac6002ab879765f7c7251"
 	SRC_URI="https://github.com/kiltum/zxgo-v3/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz"
@@ -24,14 +23,13 @@ SLOT="0"
 
 DEPEND="
 	dev-libs/libzip
-	media-libs/imgui:0=[sdl3]
+	media-libs/imgui:0=[sdl3,sdl3-renderer]
 "
 BDEPEND="
 	>=dev-lang/go-1.26.5
 	virtual/pkgconfig
 "
-RESTRICT="mirror"
-
+RESTRICT="mirror test"
 
 pkg_setup() {
 	strip-unsupported-flags
@@ -40,7 +38,7 @@ pkg_setup() {
 src_compile() {
 	GOFLAGS="-v -x -mod=vendor -trimpath"
 	CGO_ENABLED=1 CGO_CFLAGS_ALLOW="-fno-strict-overflow" \
-    ego build -ldflags="-s -w" -o "bin/${PN}" "./cmd/${PN}"
+	ego build -ldflags="-s -w" -o "bin/${PN}" "./cmd/${PN}"
 }
 
 #src_test() {

@@ -6,7 +6,7 @@ EAPI=8
 LLVM_COMPAT=( {20..23} )
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit cmake dot-a llvm-r1 multiprocessing python-any-r1 toolchain-funcs
+inherit cmake dot-a llvm-r2 multiprocessing python-any-r1 toolchain-funcs
 
 DESCRIPTION="Intel SPMD Program Compiler"
 HOMEPAGE="
@@ -40,7 +40,7 @@ DEPEND="
 	gpu? ( dev-libs/level-zero:= )
 	!openmp? ( dev-cpp/tbb:= )
 	doc? (
-		app-doc/doxygen[dot(+)]
+		app-text/doxygen[dot(+)]
 		media-fonts/freefont
 	)
 "
@@ -61,7 +61,7 @@ pkg_pretend() {
 
 pkg_setup() {
 	[[ ${MERGE_TYPE} != binary ]] && use openmp && tc-check-openmp
-	llvm-r1_pkg_setup
+	llvm-r2_pkg_setup
 	python-any-r1_pkg_setup
 }
 

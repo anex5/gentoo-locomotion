@@ -65,8 +65,8 @@ DEPEND="
 	)
 	>=dev-python/xmltodict-0.10.2[${PYTHON_USEDEP}]
 	dev-python/wheel[${PYTHON_USEDEP}]
-	media-libs/vlfeat
 "
+#media-libs/vlfeat
 #media-libs/akaze
 RDEPEND="${PYTHON_DEPS}"
 BDEPEND="
@@ -93,13 +93,13 @@ src_prepare() {
 	sed -e '/"bin\/opensfm"\,/a		"bin\/opensfm_main\.py",' -i setup.py || die "Sed failed"
 	sed -e "s/\(\"-DPYTHON_EXECUTABLE=\)\" + sys.executable/\1${EPREFIX}\/usr\/bin\/${EPYTHON}\"/" -i setup.py || die "Sed failed"
 	# Include system python headers
-	sed -e "/add_subdirectory(third_party\/akaze)/a include_directories($(python_get_includedir))" -i opensfm/src/CMakeLists.txt || die "Sed failed"
+	#sed -e "/add_subdirectory(third_party\/akaze)/a include_directories($(python_get_includedir))" -i opensfm/src/CMakeLists.txt || die "Sed failed"
 	# Unbundle vlfeat
-	sed -e '/add_definitions(-DVL_DISABLE_AVX)/d' -e '/add_definitions(-DINPLACE_VLFEAT)/d' \
-		-e '/include_directories(third_party\/vlfeat)/d' -e "s/add_subdirectory(third_party\/vlfeat)/find_library (VLFEAT_LIB vl NAMES libvl PATHS \"\/usr\/$(get_libdir)\" REQUIRED)/" \
-		-i opensfm/src/CMakeLists.txt || die "Sed failed"
-	sed -e '/target_link_libraries(/,/)/ s/vl$/\$\{VLFEAT_LIB\}/g' -i opensfm/src/features/CMakeLists.txt || die "Sed failed"
-	rm -rf "opensfm/src/third_party/vlfeat" || die
+	#sed -e '/add_definitions(-DVL_DISABLE_AVX)/d' -e '/add_definitions(-DINPLACE_VLFEAT)/d' \
+	#	-e '/include_directories(third_party\/vlfeat)/d' -e "s/add_subdirectory(third_party\/vlfeat)/find_library (VLFEAT_LIB vl NAMES libvl PATHS \"\/usr\/$(get_libdir)\" REQUIRED)/" \
+	#	-i opensfm/src/CMakeLists.txt || die "Sed failed"
+	#sed -e '/target_link_libraries(/,/)/ s/vl$/\$\{VLFEAT_LIB\}/g' -i opensfm/src/features/CMakeLists.txt || die "Sed failed"
+	#rm -rf "opensfm/src/third_party/vlfeat" || die
 
 	# Unbundle akaze
 	#sed -e '/include_directories(third_party\/akaze)/d' -e "s/add_subdirectory(third_party\/akaze)/find_library (AKAZE_LIB akaze NAMES libAKAZE\.so PATHS \"\/usr\/$(get_libdir)\" REQUIRED)/" \

@@ -18,18 +18,18 @@ gen_src_uri() {
 }
 
 SRC_URI="$(gen_src_uri)"
-KEYWORDS="alpha amd64 arm arm64 loong mips ppc ppc64 riscv sparc x86"
 LICENSE="OFL-1.1 GPL-2 MIT"
+KEYWORDS="alpha amd64 arm arm64 loong mips ppc ppc64 riscv sparc x86"
 SLOT="0"
 IUSE="+pcf +psf"
 FONTDIR="${EPREFIX}/usr/share/consolefonts"
 RESTRICT="mirror strip binchecks"
 
 src_unpack(){
-	mkdir -p ${S}
+	mkdir -p "${S}"
 	for a in ${A}; do
-		use pcf && ( [[ ${a%*.psf.gz}==${a} ]] && cp ${DISTDIR}/${a} ${S} || continue )
-		use psf && ( [[ ${a%*.pcf.gz}==${a} ]] && cp ${DISTDIR}/${a} ${S} || continue )
+		use pcf && ( [[ "${a%*.psf.gz}"=="${a}" ]] && cp "${DISTDIR}/${a}" "${S}" || continue )
+		use psf && ( [[ "${a%*.pcf.gz}"=="${a}" ]] && cp "${DISTDIR}/${a}" "${S}" || continue )
 	done
 }
 

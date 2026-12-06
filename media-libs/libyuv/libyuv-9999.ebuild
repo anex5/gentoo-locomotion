@@ -21,11 +21,14 @@ fi
 LICENSE="BSD"
 SLOT="0/${PV}"
 IUSE="test"
-RESTRICT="!test? ( test )"
+RESTRICT="
+	!test? ( test )
+	mirror
+"
 
 # !<net-libs/pjproject-2.15.1-r1[libyuv]: bug 955077
 RDEPEND="
-	!<net-libs/pjproject-2.15.1-r1[libyuv]
+	!<net-libs/pjproject-2.18-r1[libyuv]
 	>=media-libs/libjpeg-turbo-3.0.0:=
 "
 DEPEND="${RDEPEND}"

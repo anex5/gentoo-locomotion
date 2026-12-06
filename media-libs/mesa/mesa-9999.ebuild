@@ -8,7 +8,7 @@ LLVM_OPTIONAL=1
 CARGO_OPTIONAL=1
 PYTHON_COMPAT=( python3_{12..15} )
 
-inherit flag-o-matic linux-info llvm-r2 meson-multilib python-any-r1 toolchain-funcs
+inherit linux-info llvm-r2 meson-multilib python-any-r1 toolchain-funcs
 
 MY_P="${P/_/-}"
 

@@ -134,8 +134,8 @@ src_prepare() {
 
 multilib_src_configure() {
 	# defang automagic dependencies, bug #927952
-	use wayland || append-cppflags -DGENTOO_GTK_HIDE_WAYLAND
-	use X || append-cppflags -DGENTOO_GTK_HIDE_X11
+	use wayland || append-cppflags -DGENTOO_GTK_HIDE_WAYLAND -DGENTOO_GTK_HIDE_X11
+	use X || append-cppflags -DGENTOO_GTK_HIDE_X11 -DGENTOO_GTK_HIDE_WAYLAND
 	#use wayland || append-cflags -DGENTOO_GTK_HIDE_WAYLAND -DGENTOO_GTK_HIDE_X11
 	#use X || append-cflags -DGENTOO_GTK_HIDE_WAYLAND -DGENTOO_GTK_HIDE_X11
 
@@ -215,6 +215,8 @@ multilib_src_configure() {
 		$(use_enable spell spellcheck)
 		$(use_enable test tests)
 		$(use_enable wayland)
+		$(use_with X x)
+		$(use_with X x11)
 	)
 
 	# wxBase options

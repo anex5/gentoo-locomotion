@@ -139,7 +139,7 @@ src_prepare() {
 	if tc-ld-is-gold; then
 		ewarn "Building syslinux with the gold linker may cause problems, see bug #563364"
 		if [[ -z "${I_KNOW_WHAT_I_AM_DOING}" ]]; then
-			tc-ld-disable-gold
+			tc-ld-force-bfd
 			ewarn "set I_KNOW_WHAT_I_AM_DOING=1 to override this."
 		else
 			ewarn "Continuing anyway as requested."
