@@ -12,10 +12,11 @@ if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/any1/neatvnc.git"
 else
-	#COMMIT="a87b33ab090636713162cd61131ee2c757c97c21"
-	SRC_URI="https://github.com/any1/neatvnc/archive/v${PV}.tar.gz -> ${P}.gh.tar.gz"
+	COMMIT="3e52615472af85b606d222e567b76b0ad270a91a"
+	SRC_URI="https://github.com/any1/neatvnc/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz"
 	KEYWORDS="amd64 arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
-	S=${WORKDIR}/${PN}-${PV}
+	S="${WORKDIR}/${PN}-${COMMIT}"
+	RESTRICT="mirror "
 fi
 
 LICENSE="ISC"
@@ -49,10 +50,7 @@ BDEPEND="
 	virtual/pkgconfig
 "
 
-RESTRICT="
-	!test? ( test )
-	mirror
-"
+RESTRICT+="!test? ( test )"
 
 src_prepare() {
 	default

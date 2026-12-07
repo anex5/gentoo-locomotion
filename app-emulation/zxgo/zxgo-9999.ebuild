@@ -31,6 +31,8 @@ BDEPEND="
 "
 RESTRICT="mirror test"
 
+QA_PRESTRIPPED="usr/bin/zxgo"
+
 pkg_setup() {
 	strip-unsupported-flags
 }

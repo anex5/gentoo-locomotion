@@ -12,18 +12,16 @@ if [[ "${PV}" == "9999" ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://codeberg.org/dnkl/fuzzel.git"
 else
-	SRC_URI="https://codeberg.org/dnkl/fuzzel/archive/${PV}.tar.gz -> ${P}.tar.gz"
-	S="${WORKDIR}/${PN}"
+	SRC_URI="https://codeberg.org/dnkl/fuzzel/archive/${PV}.tar.gz -> ${P}.cb.tar.gz"
 	KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~x86"
+	S="${WORKDIR}/${PN}"
+	RESTRICT="mirror "
 fi
 
 SLOT="0"
 IUSE="man completions png svg test"
 LICENSE="MIT"
-RESTRICT="
-	!test? ( test )
-	mirror
-"
+RESTRICT+="!test? ( test )"
 
 DEPEND="
 	dev-libs/wayland
