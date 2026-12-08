@@ -24,7 +24,7 @@ WASI_SDK_LLVM_VER=23
 
 MOZ_ESR=
 
-MOZ_PV=160.0.1
+MOZ_PV=161.0.1
 MOZ_PV_SUFFIX=
 if [[ ${PV} =~ (_(alpha|beta|rc).*)$ ]] ; then
 	MOZ_PV_SUFFIX=${BASH_REMATCH[1]}
@@ -237,7 +237,7 @@ CDEPEND="
 	>=app-accessibility/at-spi2-core-2.46.0:2
 	dev-libs/glib:2
 	dev-libs/libffi:=
-	>=dev-libs/nss-3.132
+	>=dev-libs/nss-3.133
 	>=dev-libs/nspr-4.39
 	media-libs/alsa-lib
 	media-libs/fontconfig
@@ -265,7 +265,7 @@ CDEPEND="
 	selinux? ( sec-policy/selinux-mozilla )
 	sndio? ( >=media-sound/sndio-1.8.0-r1 )
 	system-av1? (
-		>=media-libs/dav1d-1.5.4:=[8bit]
+		>=media-libs/dav1d-1.5.4:=
 		>=media-libs/libaom-3.14.1:=
 	)
 	system-graphite2? ( >=media-gfx/graphite2-1.3.14 )
@@ -1907,12 +1907,12 @@ src_install() {
 
 	# Set installDistroAddons to true so that language packs work
 	cat >>"${GENTOO_PREFS}" <<-EOF || die "failed to set extensions.installDistroAddons pref"
-	pref("extensions.installDistroAddons",     true);
+	pref("extensions.installDistroAddons", true);
 	EOF
 
 	# Disable signatures for language packs so that unsigned just built language packs work
 	cat >>"${GENTOO_PREFS}" <<-EOF || die "failed to disable langpacks signatures"
-	pref("extensions.langpacks.signatures.required",	false);
+	pref("extensions.langpacks.signatures.required", false);
 	EOF
 
 	# Force hwaccel prefs if USE=hwaccel is enabled
