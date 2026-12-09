@@ -12,7 +12,7 @@ if [[ ${PV} == *9999* ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://codeberg.org/dnkl/foot.git"
 else
-	SRC_URI="https://codeberg.org/dnkl/foot/releases/download/${PV}/${P}.tar.gz -> ${P}.cb.tar.gz
+	SRC_URI="https://codeberg.org/dnkl/foot/releases/download/${PV}/${P}.tar.gz -> ${P}.tar.gz
 	verify-sig? ( https://codeberg.org/dnkl/foot/releases/download/${PV}/${P}.tar.gz.sig )"
 	KEYWORDS="~amd64 ~arm ~arm64 ~ppc64 ~riscv ~x86"
 fi
