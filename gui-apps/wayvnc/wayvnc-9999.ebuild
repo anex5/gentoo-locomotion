@@ -11,12 +11,11 @@ HOMEPAGE="https://github.com/any1/wayvnc"
 if [[ ${PV} == 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/any1/wayvnc.git"
-	KEYWORDS=""
 else
 	COMMIT="54a775f88036a8764756dde3818177af94fe3e0c"
 	SRC_URI="https://github.com/any1/wayvnc/archive/${COMMIT}.tar.gz -> ${P}.gh.tar.gz"
 	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~riscv ~x86"
-	S=${WORKDIR}/${PN}-${COMMIT}
+	S="${WORKDIR}/${PN}-${COMMIT}"
 fi
 
 LICENSE="ISC"

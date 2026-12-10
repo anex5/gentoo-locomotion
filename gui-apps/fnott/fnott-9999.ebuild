@@ -15,19 +15,16 @@ else
 	COMMIT="b81eeaaedb76395abc46ea0874309e386059bf50"
 	SRC_URI="
 		https://codeberg.org/dnkl/fnott/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.cb.tar.gz
-		verify-sig? ( https://codeberg.org/dnkl/fnott/releases/download/${PV//_p*/}/${PN}-${PV//_p*/}.tar.gz.sig )
 	"
 	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 	S="${WORKDIR}/${PN}"
+	RESTRICT="mirror "
 fi
 
 LICENSE="MIT ZLIB"
 SLOT="0"
 IUSE="man +completions systemd test"
-RESTRICT="
-	!test? ( test )
-	mirror
-"
+RESTRICT+="!test? ( test )"
 
 RDEPEND="
 	dev-libs/wayland
