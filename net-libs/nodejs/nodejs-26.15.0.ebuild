@@ -25,11 +25,13 @@ else
 	SLOT="0/$(ver_cut 1)"
 	KEYWORDS="amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
 	S="${WORKDIR}/node-v${PV}"
+	RESTRICT="mirror "
 fi
 
 IUSE="+asm cpu_flags_x86_sse2 debug doc fips +icu inspector +lief +jit \
 lto lld man mold +npm pax-kernel pointer-compression +quic +snapshot +ssl \
 system-icu +system-ssl +system-lief +temporal test v8-sandbox"
+
 REQUIRED_USE="
 	^^ ( mold lld )
 	inspector? ( icu ssl )
@@ -43,10 +45,7 @@ REQUIRED_USE="
 	ppc64? ( !lief )
 "
 
-RESTRICT="
-	!test? ( test )
-	mirror
-"
+RESTRICT="!test? ( test )"
 
 COMMON_DEPEND=">=app-arch/brotli-1.2.1:=
 	dev-db/sqlite:3
