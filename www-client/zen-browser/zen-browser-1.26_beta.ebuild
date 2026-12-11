@@ -4,7 +4,7 @@
 EAPI=8
 
 # Using Gentoos firefox patches as system libraries and lto are quite nice
-FIREFOX_PATCHSET="firefox-161-patches-01.tar.xz"
+FIREFOX_PATCHSET="firefox-162-patches-02.tar.xz"
 
 LLVM_COMPAT=( 22 23 )
 
@@ -24,7 +24,7 @@ WASI_SDK_LLVM_VER=23
 
 MOZ_ESR=
 
-MOZ_PV=161.0.1
+MOZ_PV=162.0
 MOZ_PV_SUFFIX=
 if [[ ${PV} =~ (_(alpha|beta|rc).*)$ ]] ; then
 	MOZ_PV_SUFFIX=${BASH_REMATCH[1]}
@@ -237,7 +237,7 @@ CDEPEND="
 	>=app-accessibility/at-spi2-core-2.46.0:2
 	dev-libs/glib:2
 	dev-libs/libffi:=
-	>=dev-libs/nss-3.133
+	>=dev-libs/nss-3.134
 	>=dev-libs/nspr-4.39
 	media-libs/alsa-lib
 	media-libs/fontconfig
@@ -387,8 +387,8 @@ BDEPEND+="
 		)
 		wasm-sandbox? ( llvm-core/lld:${LLVM_SLOT} )
 	')
-	>=dev-util/cbindgen-0.29.1
-	>=net-libs/nodejs-21
+	>=dev-util/cbindgen-0.29.4
+	>=net-libs/nodejs-21[ssl]
 	app-alternatives/awk
 	app-arch/unzip
 	app-arch/zip
