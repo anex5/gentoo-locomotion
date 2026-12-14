@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit meson systemd verify-sig xdg toolchain-funcs
+inherit meson systemd xdg toolchain-funcs
 
 DESCRIPTION="Keyboard driven and lightweight Wayland notification daemon"
 HOMEPAGE="https://codeberg.org/dnkl/fnott"
@@ -44,10 +44,7 @@ DEPEND="
 BDEPEND="
 	dev-util/wayland-scanner
 	man? ( app-text/scdoc )
-	verify-sig? ( sec-keys/openpgp-keys-dnkl )
 "
-
-VERIFY_SIG_OPENPGP_KEY_PATH=/usr/share/openpgp-keys/dnkl.asc
 
 src_prepare() {
 	default
