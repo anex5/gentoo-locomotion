@@ -1117,7 +1117,7 @@ HOMEPAGE="https://www.hoptodesk.com"
 # sciter publishes one prebuilt library per architecture
 _SCITER_BIN="https://raw.githubusercontent.com/c-smile/sciter-sdk/master/bin.lnx"
 SRC_URI="
-	https://gitlab.com/hoptodesk/hoptodesk/-/archive/${PV}/hoptodesk-${PV}.tar.gz -> ${P}.tar.gz
+	https://gitlab.com/hoptodesk/hoptodesk/-/archive/${PV}/${P}.tar.bz2 -> ${P}.gl.tar.bz2
 	amd64? ( ${_SCITER_BIN}/x64/libsciter-gtk.so -> ${PN}-libsciter-gtk-amd64.so )
 	arm64? ( ${_SCITER_BIN}/arm64/libsciter-gtk.so -> ${PN}-libsciter-gtk-arm64.so )
 	${CARGO_CRATE_URIS}

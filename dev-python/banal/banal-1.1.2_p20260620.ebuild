@@ -15,7 +15,8 @@ HOMEPAGE="
 	https://github.com/pudo/banal/
 "
 COMMIT="31f1d3ec182be1888ecde2edcbd2f21dd8c1fd4a"
-SRC_URI="https://github.com/pudo/banal/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.tar.gz"
+SRC_URI="https://github.com/pudo/banal/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz"
+S="${WORKDIR}/${PN}-${COMMIT}"
 
 LICENSE="MIT"
 SLOT="0"
@@ -39,5 +40,3 @@ BDEPEND+="
 		dev-python/build[${PYTHON_USEDEP}]
 	)
 "
-
-S="${WORKDIR}/${PN}-${COMMIT}"

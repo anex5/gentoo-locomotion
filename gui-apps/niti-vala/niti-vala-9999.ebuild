@@ -13,6 +13,8 @@ NITI_SERVICES=(
 	"backlight"
 	"bluetooth"
 	"caffeine"
+	"luch"
+	"sova"
 	"diag"
 	"eds"
 	"hidpp"
@@ -66,10 +68,12 @@ HOMEPAGE="https://altlinux.space/plafonlinux/NitiVala"
 EGIT_REPO_URI="https://altlinux.space/plafonlinux/NitiVala.git"
 EGIT_CHECKOUT_DIR="${S}/subprojects"
 
-if [[ ${PV} != *9999* ]]; then
+if [[ ${PV} == *9999* ]]; then
+	KEYWORDS=""
+else
 	#EGIT_COMMIT="v${PV//_p/-}"
 	EGIT_COMMIT="0be9e4fd779f5dd1478461003e415ef5144936de"
-	KEYWORDS="~amd64 ~arm64 ~arm ~x86"
+	KEYWORDS="~amd64 ~arm64"
 fi
 
 LICENSE="GPL-3"
@@ -129,8 +133,6 @@ src_prepare() {
 	ln -snf ../data core/data || die
 
 	# Fix meson.build files for subprojects
-	# core abooster applications audio backlight bluetooth caffeine calendar diag disks eds hidpp hotkeys keyboard launcher layout layouts matugen media mpris network niri notifications pluginreg power pwrec quickbutton recording secret-agent systeminfo systemtray tasks theme tray udisks upower vitals vpn workspaces
-
 	for proj in ${NITI_SERVICES[*]}; do
 		sed -e "s/\.\.\/\.\.\/data\/org\.altlinux\.Niti\.Diag1\.xml/data\/org.altlinux.Niti.Diag1.xml/" \
 			-e "s/\blib\b/${proj//-/_}_lib/g" \

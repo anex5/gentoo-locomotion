@@ -3,8 +3,9 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{13..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
+SETUPTOOLS_SCM_PRETEND_VERSION="${PV%_*}"
 DISTUTILS_USE_PEP517=setuptools
 DISTUTILS_EXT=1
 
@@ -15,14 +16,14 @@ HOMEPAGE="
 	https://github.com/alexander-akhmetov/python-telegram
 	https://pypi.org/project/python-telegram
 "
-COMMIT="2b83f13c8d17103792f270f4611b5c252f482c3a"
+COMMIT="38dd42c742f90e13778e7003490bc7f9441fcfb6"
 SRC_URI="https://github.com/alexander-akhmetov/python-telegram/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.tar.gz"
+S="${WORKDIR}/${PN}-${COMMIT}"
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="amd64 arm arm64 x86"
 RESTRICT="mirror"
-S="${WORKDIR}/${PN}-${COMMIT}"
 
 RDEPEND="${PYTHON_DEPS}"
 BDEPEND="
@@ -35,10 +36,6 @@ BDEPEND="
 	)
 "
 distutils_enable_tests pytest
-
-pkg_setup() {
-	export SETUPTOOLS_SCM_PRETEND_VERSION="${PV%_*}"
-}
 
 src_install() {
 	distutils-r1_src_install

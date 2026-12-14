@@ -20,8 +20,8 @@ MY_PN="MarbleMarcher"
 DESCRIPTION="A procedurally rendered fractal physics marble game"
 HOMEPAGE="https://michaelmoroz.itch.io/mmce"
 
-SLOT="0"
 LICENSE="GPL-2"
+SLOT="0"
 
 DEPEND="
 	>=media-libs/libsfml-2.5.1
@@ -39,7 +39,8 @@ BDEPEND="
 RESTRICT="mirror"
 
 DOC_CONTENTS="
-Marble Marcher: Community Edition comes with a wealth of new features and improvements, including performance improvements and graphical enhancements.
+Marble Marcher: Community Edition comes with a wealth of new features and improvements,
+including performance improvements and graphical enhancements.
 "
 
 src_configure() {
@@ -57,15 +58,16 @@ src_install() {
 	exeinto "${MMCE_HOME}"
 	insinto "${MMCE_HOME}"
 	doins "${BUILD_DIR}/src/libMarbleMarcherSources.so"
-	echo "#! /bin/sh" > ${MY_PN}-launcher.sh
-	echo "pushd \"${MMCE_HOME}\" > /dev/null && LD_LIBRARY_PATH=\"${MMCE_HOME}\" exec \"./\$(basename \$0)\" \"\$\@\" && popd" >> ${MY_PN}-launcher.sh
+	echo "#! /bin/sh" > "${MY_PN}-launcher.sh"
+	echo "pushd \"${MMCE_HOME}\" > /dev/null && \
+	LD_LIBRARY_PATH=\"${MMCE_HOME}\" exec \"./\$(basename \$0)\" \"\$\@\" && popd" >> "${MY_PN}-launcher.sh"
 	doexe "${MY_PN}-launcher.sh"
-	dosym "${MY_PN}-launcher.sh" /usr/bin/${MY_PN}
+	dosym "${MY_PN}-launcher.sh" /usr/bin/"${MY_PN}"
 
-	mkdir -p ${D}/usr/share/${PN} || die
-	mv ${D}/home/MMCE/* ${D}/${MMCE_HOME} || die
-	rm -r ${D}/home || die
-	mkdir -p ${D}/usr/share/applications &&	cat >"${D}/usr/share/applications/${MY_PN}.desktop" <<EOF
+	mkdir -p "${D}/usr/share/${PN}" || die
+	mv "${D}"/home/MMCE/* "${D}/${MMCE_HOME}" || die
+	rm -r "${D}/home" || die
+	mkdir -p "${D}"/usr/share/applications &&	cat >"${D}/usr/share/applications/${MY_PN}.desktop" <<EOF
 [Desktop Entry]
 Version=1.0
 Type=Application

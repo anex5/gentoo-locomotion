@@ -5,7 +5,7 @@ EAPI=8
 
 inherit cmake
 
-DESCRIPTION="NanoSVG is a simple stupid single-header-file SVG parse."
+DESCRIPTION="NanoSVG is a simple stupid single-header-file SVG parse"
 HOMEPAGE="https://github.com/memononen/nanosvg"
 COMMIT="5cefd9847949af6df13f65027fd43af5a7513633"
 SRC_URI="https://github.com/memononen/nanosvg/archive/${COMMIT}.tar.gz -> ${PN}-${COMMIT}.gh.tar.gz"
@@ -13,7 +13,7 @@ S="${WORKDIR}/${PN}-${COMMIT}"
 
 LICENSE="ZLIB"
 SLOT="0"
-KEYWORDS="amd64 ~arm64 ~arm ~x86"
+KEYWORDS="amd64 ~arm ~arm64 ~x86"
 RESTRICT="mirror"
 CMAKE_BUILD_TYPE=Release
 BDEPEND="

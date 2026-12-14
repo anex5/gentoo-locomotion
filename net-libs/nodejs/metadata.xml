@@ -9,8 +9,11 @@
 		<email>mpagano@gentoo.org</email>
 		<name>Mike Pagano</name>
 	</maintainer>
+	<maintainer type="person">
+		<email>anex5.2008@gmail.com</email>
+		<name>Алексей</name>
+	</maintainer>
 	<use>
-		<flag name="corepack">Enable the experimental corepack package management tool</flag>
 		<flag name="inspector">Enable V8 inspector</flag>
 		<flag name="npm">Enable NPM package manager</flag>
 		<flag name="pax-kernel">Enable building under a PaX enabled kernel</flag>
@@ -19,6 +22,13 @@
 		<flag name="system-icu">Use system <pkg>dev-libs/icu</pkg> instead of the bundled version</flag>
 		<flag name="system-ssl">Use system OpenSSL instead of the bundled one</flag>
 		<flag name="temporal">Enable the Temporal API for handling dates and times</flag>
+		<flag name="lief">Enable using LIEF library for executable formats</flag>
+		<flag name="system-lief">Use system LIEF instead of the bundled one</flag>
+		<flag name="fips">Enable using FIPS library</flag>
+		<flag name="pointer-compression">Enable using pointer compression with V8 sandbox</flag>
+		<flag name="v8-sandbox">Enable using V8 sandbox</flag>
+		<flag name="lld">Enable using lld linker with clang</flag>
+		<flag name="mold">Enable using mold linker</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">nodejs/node</remote-id>

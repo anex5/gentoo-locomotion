@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -11,7 +11,7 @@ HOMEPAGE="https://github.com/anex5/uniform-rofi-desktop"
 if [[ ${PV} = *9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://github.com/anex5/uniform-rofi-desktop.git"
-	KEYWORDS="~amd64 ~x86 ~arm ~arm64"
+	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 #else
 #	SRC_URI="https://github.com/anex5/uniform-rofi-desktop/archive/v${PV}.tar.gz -> ${P}.tar.gz"
 #	KEYWORDS="~amd64 ~x86 ~arm ~arm64"
@@ -67,8 +67,8 @@ src_compile() {
 }
 
 src_install() {
-	dodir /usr/libexec/${PN}
-	insinto /usr/libexec/${PN}
+	insinto /usr/libexec/"${PN}"
+	dodir /usr/libexec/"${PN}"
 	insopts -m0755
 	doins -r "common"
 	doins "urd-confirm"
@@ -80,15 +80,17 @@ src_install() {
 	use bluetooth && SNS+=( "urd-bluetooth-connections,bluetooth-symbolic" )
 	use calendar && SNS+=( "urd-date-picker,x-office-calendar-symbolic" )
 	use fonts && SNS+=( "urd-font-picker,font-select-symbolic" )
-	use pipewire && SNS+=( "urd-pipewire-sinks,audio-speakers-symbolic" "urd-pipewire-sources,audio-input-microphone-symbolic" )
+	use pipewire && SNS+=( "urd-pipewire-sinks,audio-speakers-symbolic" \
+	"urd-pipewire-sources,audio-input-microphone-symbolic" )
 	use storage && SNS+=( "urd-remstor-mounter,drive-removable-media-symbolic" )
-	use sway && SNS+=( "urd-logout-menu,system-shutdown-symbolic" "urd-sway-display,video-display-symbolic" )
+	use sway && SNS+=( "urd-logout-menu,system-shutdown-symbolic" \
+	"urd-sway-display,video-display-symbolic" )
 	use wifi && SNS+=( "urd-wifi-networks,network-wireless-symbolic" )
 	use network && SNS+=( "urd-network-info,network-wired-symbolic" )
 
 	for f in "${SNS[@]}"; do
-		fn=${f%%,*}
-		fi=${f##*,}
+		fn="${f%%,*}"
+		fi="${f##*,}"
 		doins "${fn}"
 		#chmod 0755 "${f}"
 		dosym "${fn}" "/usr/bin/${fn}"

@@ -27,6 +27,8 @@ subproject_map = {
   'niri'          : 'services-niri',
   'layout'        : 'services-layout',
   'diag'          : 'services-diag',
+  'sova'          : 'services-sova',
+  'luch'          : 'services-luch',
   'pluginreg'     : 'services-pluginreg',
   'audio'         : 'services-audio',
   'backlight'     : 'services-backlight',
@@ -57,7 +59,7 @@ meson.override_dependency('niti-widget-1.0', api_sub.get_variable('niti_widget_d
 services = [
   'theme', 'matugen', 'eds', 'niri', 'layout', 'diag', 'autoprofile',
   'pluginreg', 'audio', 'backlight', 'network', 'bluetooth', 
-  'vpn', 'caffeine', 'mpris', 'upower', 'applications', 
+  'vpn', 'caffeine', 'mpris', 'upower', 'applications', 'luch', 'sova',
   'notifications', 'pwrec', 'abooster', 'systemtray', 'udisks', 
   'secret-agent', 'hidpp'
 ]

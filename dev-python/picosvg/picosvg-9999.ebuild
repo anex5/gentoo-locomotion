@@ -19,7 +19,7 @@ else
 fi
 
 DESCRIPTION="A tool to simplify SVGs"
-HOMEPAGE="https://github.com/googlefonts/${PN}"
+HOMEPAGE="https://github.com/googlefonts/picosvg"
 
 LICENSE="Apache-2.0"
 SLOT="0"

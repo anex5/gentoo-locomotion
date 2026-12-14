@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 inherit distutils-r1
 
@@ -19,12 +19,12 @@ SRC_URI="
 	https://github.com/tree-sitter/py-tree-sitter/archive/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
 "
-S=${WORKDIR}/py-${P}
-RESTRICT="mirror"
+S="${WORKDIR}/py-${P}"
 
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~alpha amd64 arm arm64 ~hppa ~loong ~mips ppc ppc64 ~riscv ~s390 ~sparc x86"
+RESTRICT="mirror"
 
 # setuptools is needed for distutils import
 DEPEND=">=dev-libs/tree-sitter-0.26:="
