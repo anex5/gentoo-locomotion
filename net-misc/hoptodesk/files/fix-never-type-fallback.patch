@@ -1,0 +1,7 @@
+--- a/cargo_home/gentoo/wl-clipboard-rs-0.9.0/src/copy.rs
++++ b/cargo_home/gentoo/wl-clipboard-rs-0.9.0/src/copy.rs
+@@ -593,3 +593,3 @@
+         let results: Vec<_> = handles.into_iter().map(|h| h.join().unwrap()).collect();
+-        let result: Result<_, _> = results.into_iter().collect();
++        let result: Result<(), _> = results.into_iter().collect();
+         result
