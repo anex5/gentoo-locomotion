@@ -33,4 +33,3 @@ src_install() {
 	dobin "${S}"/ch341eeprom
 	dodoc
 }
-

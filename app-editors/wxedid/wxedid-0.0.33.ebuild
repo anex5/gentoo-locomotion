@@ -10,6 +10,7 @@ inherit autotools toolchain-funcs wxwidgets desktop xdg-utils
 DESCRIPTION="wxWidgets-based EDID (Extended Display Identification Data) editor"
 HOMEPAGE="https://wxedid.sourceforge.io"
 SRC_URI="https://downloads.sourceforge.net/${PN}/${PN}-${PV}.tar.gz"
+S="${WORKDIR}/${PN}-${PV}"
 
 LICENSE="GPL-3"
 SLOT="0"
@@ -19,8 +20,6 @@ RESTRICT="mirror"
 DEPEND="x11-libs/wxGTK:${WX_GTK_VER}"
 
 QA_PRESTRIPPED="usr/bin/wxedid"
-
-S="${WORKDIR}/${PN}-${PV}"
 
 PATCHES=(
 	"${FILESDIR}/${PN}_xdg_cfg.patch"

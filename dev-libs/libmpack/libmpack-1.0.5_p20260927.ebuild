@@ -7,7 +7,7 @@ inherit autotools toolchain-funcs
 
 DESCRIPTION="Simple implementation of msgpack in C"
 HOMEPAGE="https://github.com/libmpack/libmpack"
-COMMIT="c1f28db8df877a036fefc848b8fdbe0923f72c11"
+COMMIT="91434b489bc03ffd90647e129298577ff7d68319"
 SRC_URI="https://github.com/${PN}/${PN}/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz"
 S="${WORKDIR}/${PN}-${COMMIT}"
 
@@ -16,7 +16,6 @@ SLOT="0"
 KEYWORDS="amd64 arm arm64 ppc ppc64 riscv sparc x86 x64-macos"
 
 BDEPEND="
-	dev-build/slibtool
 	virtual/pkgconfig
 "
 

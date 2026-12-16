@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit edo cmake flag-o-matic toolchain-funcs
+inherit edo cmake flag-o-matic
 
 # Make sure that this matches the number of components in ${PV}
 WXSUBVERSION="${PV}-gtk3"				# 3.4.0-gtk3

@@ -13,7 +13,6 @@ SRC_URI="
 		https://github.com/vernnobile/antonioFont/raw/refs/heads/master/Bold/src/Antonio-Bold.otf
 		https://github.com/vernnobile/antonioFont/raw/refs/heads/master/Light/src/Antonio-Light.otf
 		https://github.com/vernnobile/antonioFont/raw/refs/heads/master/Regular/src/Antonio-Regular.otf
-
 	)
 	ttf? (
 		https://github.com/vernnobile/antonioFont/raw/refs/heads/master/Bold/Antonio-Bold.ttf
@@ -21,12 +20,11 @@ SRC_URI="
 		https://github.com/vernnobile/antonioFont/raw/refs/heads/master/Regular/Antonio-Regular.ttf
 	)
 "
-IUSE="+otf ttf"
-REQUIRED_USE="|| ( otf ttf )"
-
 LICENSE="OFL-1.1"
 SLOT="0"
 KEYWORDS="*"
+IUSE="+otf ttf"
+REQUIRED_USE="|| ( otf ttf )"
 
 # No binaries, only fonts
 RESTRICT="strip binchecks mirror"
@@ -46,4 +44,3 @@ src_install() {
 	use ttf && FONT_SUFFIX+="ttf"
 	font_src_install
 }
-

@@ -7,7 +7,7 @@ PYTHON_COMPAT=( python3_{13..14} )
 
 inherit cmake llvm.org multilib multilib-minimal
 inherit prefix python-single-r1 toolchain-funcs
-inherit flag-o-matic ninja-utils
+inherit flag-o-matic
 
 DESCRIPTION="C language family frontend for LLVM"
 HOMEPAGE="https://llvm.org/"

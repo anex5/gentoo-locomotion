@@ -56,7 +56,7 @@ src_compile() {
 
 src_install() {
 	cd src
-	find ${S} -name '*.o' -delete
+	find "${S}" -name '*.o' -delete
 
 	dobin asustrx addpattern untrx motorola-bin splitter3 \
 		wrt_vx_imgtool/wrt_vx_imgtool \

@@ -9,9 +9,9 @@ DISTUTILS_USE_PEP517=hatchling
 
 inherit distutils-r1
 
-DESCRIPTION="A tiny library for Python text normalisation. Useful for ad-hoc text processing."
+DESCRIPTION="A tiny library for Python text normalisation. Useful for ad-hoc text processing"
 HOMEPAGE="https://github.com/pudo/normality/"
-SRC_URI="https://github.com/pudo/normality/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
+SRC_URI="https://github.com/pudo/normality/archive/refs/tags/${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="MIT"
 SLOT="0"

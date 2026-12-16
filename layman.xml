@@ -7,6 +7,7 @@
     <homepage>https://github.com/anex5/gentoo-locomotion</homepage>
     <owner type="person">
       <email>anex5.2008@gmail.com</email>
+      <name>Алексей</name>
     </owner>
     <source type="git">git://github.com/anex5/gentoo-locomotion.git</source>
   </repo>

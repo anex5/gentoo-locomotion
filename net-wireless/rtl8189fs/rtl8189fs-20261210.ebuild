@@ -5,19 +5,19 @@ EAPI=8
 
 inherit linux-mod-r1 flag-o-matic
 
-MODULES_KERNEL_MAX=7.2
+MODULES_KERNEL_MAX=7.4
 MODULES_KERNEL_MIN=6.18
 
-COMMIT="cac32cbe7b0047c3d97a28ef1bd89e6fe2edd168"
+COMMIT="d4303dc9e9c7a61bf96dd3183645f365aedc8f0c"
 
 DESCRIPTION="Realtek 8189es wifi chip driver"
 HOMEPAGE="https://github.com/jwrdegoede/rtl8189ES_linux"
 SRC_URI="https://github.com/jwrdegoede/rtl8189ES_linux/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz"
 S="${WORKDIR}/rtl8189ES_linux-${COMMIT}"
 
-KEYWORDS="~amd64 ~arm ~arm64 ~x86"
-SLOT="0"
 LICENSE="GPL-2"
+SLOT="0"
+KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 
 DEPEND="virtual/linux-sources"
 

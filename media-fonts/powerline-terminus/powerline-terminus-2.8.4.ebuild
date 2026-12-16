@@ -19,8 +19,8 @@ gen_src_uri() {
 
 SRC_URI="$(gen_src_uri)"
 LICENSE="OFL-1.1 GPL-2 MIT"
-KEYWORDS="alpha amd64 arm arm64 loong mips ppc ppc64 riscv sparc x86"
 SLOT="0"
+KEYWORDS="alpha amd64 arm arm64 loong mips ppc ppc64 riscv sparc x86"
 IUSE="+pcf +psf"
 FONTDIR="${EPREFIX}/usr/share/consolefonts"
 RESTRICT="mirror strip binchecks"

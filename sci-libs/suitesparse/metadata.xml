@@ -7,9 +7,8 @@
 </maintainer>
 <maintainer type="person">
   <email>anex5.2008@gmail.com</email>
-  <name></name>
+  <name>Алексей</name>
 </maintainer>
-<remote-id type="github">DrTimothyAldenDavis/SuiteSparse</remote-id>
 <longdescription lang="en">
   SuiteSparse is a suite of sparse matrix libraries from University of
   Florida Computer Science Department. Currently, this includes:

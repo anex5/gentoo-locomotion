@@ -39,6 +39,6 @@ src_compile() {
 
 src_install() {
 	dolib.so lib/libAntTweakBar.so
-	dosym libAntTweakBar.so ${EPREFIX}/usr/$(get_libdir)/libAntTweakBar.so.$(ver_cut 1)
+	dosym libAntTweakBar.so "${EPREFIX}/usr/$(get_libdir)/libAntTweakBar.so.$(ver_cut 1)"
 	doheader include/AntTweakBar.h
 }

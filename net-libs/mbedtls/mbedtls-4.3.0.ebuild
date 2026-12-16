@@ -3,17 +3,17 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
-inherit cmake flag-o-matic multilib-minimal python-any-r1
+inherit cmake multilib-minimal python-any-r1
 
 DESCRIPTION="Cryptographic library for embedded systems"
 HOMEPAGE="https://www.trustedfirmware.org/projects/mbed-tls/"
 SRC_URI="https://github.com/Mbed-TLS/mbedtls/releases/download/${P}/${P}.tar.bz2 -> ${P}.gh.tar.bz2"
 
 LICENSE="|| ( Apache-2.0 GPL-2+ )"
-SLOT="4/17.22.8" # ffmpeg subslot naming: SONAME tuple of {libmbedcrypto.so,libmbedtls.so,libmbedx509.so}
-KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
+SLOT="4/17.24.9" # ffmpeg subslot naming: SONAME tuple of {libmbedcrypto.so,libmbedtls.so,libmbedx509.so}
+#KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~hppa ~loong ~m68k ~mips ~ppc ~ppc64 ~riscv ~s390 ~sparc ~x86"
 IUSE="cpu_flags_x86_sse2 doc programs static-libs test threads"
 RESTRICT="
 	!test? ( test )
@@ -33,8 +33,10 @@ BDEPEND="
 "
 
 PATCHES=(
-	"${FILESDIR}/mbedtls-4.0.0-slotted-version-PR9935.patch"
-	"${FILESDIR}/mbedtls-4.2.0-fix-symlink-sandbox-vialation.patch"
+	"${FILESDIR}/mbedtls-4.2.0-allow-install-headers-to-different-location.patch"
+	"${FILESDIR}/mbedtls-4.2.0-add-version-suffix-for-all-installable-targets.patch"
+	"${FILESDIR}/mbedtls-4.2.0-add-version-suffix-for-pkg-config-files.patch"
+	"${FILESDIR}/mbedtls-4.2.0-slotted-version.patch"
 )
 
 enable_mbedtls_option() {
@@ -57,7 +59,6 @@ src_prepare() {
 
 multilib_src_configure() {
 	local mycmakeargs=(
-		-DCMAKE_INSTALL_PREFIX="${EPREFIX}"/usr
 		-DENABLE_PROGRAMS=$(multilib_native_usex programs)
 		-DENABLE_TESTING=$(usex test)
 		-DENABLE_SLOTTED_VERSION=ON
