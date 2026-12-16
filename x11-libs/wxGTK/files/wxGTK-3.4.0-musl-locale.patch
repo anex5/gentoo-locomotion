@@ -1,0 +1,28 @@
+--- a/build/cmake/setup.h.in
++++ b/build/cmake/setup.h.in
+@@ -193,7 +193,11 @@
+ 
+ #cmakedefine01 wxUSE_INTL
+ 
++#if defined(__GLIBC__)
+ #cmakedefine01 wxUSE_XLOCALE
++#else
++#cmakedefine wxUSE_XLOCALE 0
++#endif
+ 
+ #cmakedefine01 wxUSE_DATETIME
+ 
+@@ -841,7 +841,12 @@
+ #cmakedefine WX_GMTOFF_IN_TM 1
+ 
+ /* check if nl_langinfo() can be called with argument _NL_TIME_FIRST_WEEKDAY */
+-#cmakedefine HAVE_NL_TIME_FIRST_WEEKDAY 1
++#ifdef HAVE_LANGINFO_H
++#include <langinfo.h>
++#ifdef _NL_TIME_FIRST_WEEKDAY
++#cmakedefine HAVE_NL_TIME_FIRST_WEEKDAY 1
++#endif
++#endif
+ 
+ /* Define if you have poll(2) function */
+ #cmakedefine HAVE_POLL 1

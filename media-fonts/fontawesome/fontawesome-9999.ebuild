@@ -17,10 +17,10 @@ else
 	S="${WORKDIR}/${MY_PN}-${PV}"
 fi
 
-RESTRICT="mirror strip binchecks"
 LICENSE="CC-BY-4.0 OFL-1.1"
 SLOT="0/7"
 IUSE="+otf ttf"
+RESTRICT="mirror strip binchecks"
 
 FONT_CONF="${FILESDIR}/60-fontawesome-7-free-fonts.conf"
 

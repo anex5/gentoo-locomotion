@@ -10,7 +10,7 @@ else
 	COMMIT="d827b05c4e2a254c7b8f11024db409517f7302fa"
 	SRC_URI="https://github.com/13rac1/${PN}/archive/${COMMIT}.tar.gz -> ${P}.tar.gz"
 	RESTRICT="mirror"
-	KEYWORDS="~amd64 ~arm64 ~x86 ~arm"
+	KEYWORDS="~amd64 ~arm ~arm64 ~x86"
 	S="${WORKDIR}/${PN}-${COMMIT}"
 fi
 

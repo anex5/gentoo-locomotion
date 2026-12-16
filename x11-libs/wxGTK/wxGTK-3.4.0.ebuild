@@ -3,15 +3,15 @@
 
 EAPI=8
 
-inherit edo multilib-minimal flag-o-matic toolchain-funcs
+inherit edo cmake flag-o-matic toolchain-funcs
 
 # Make sure that this matches the number of components in ${PV}
-WXSUBVERSION="${PV}-gtk3"				# 3.3.2-gtk3
-WXVERSION="$(ver_cut 1-3)"				# 3.3.2
+WXSUBVERSION="${PV}-gtk3"				# 3.4.0-gtk3
+WXVERSION="$(ver_cut 1-3)"				# 3.4.0
 # Make sure that this matches the number of components in ${PV}
-WXRELEASE="$(ver_cut 1-2)-gtk3"			# 3.3-gtk3
-WXRELEASE_NODOT="${WXRELEASE//./}"		# 33-gtk3
-WXRELEASE_NODOTSLASH="${WXRELEASE//-/}"	# 32gtk3
+WXRELEASE="$(ver_cut 1-2)-gtk3"			# 3.4-gtk3
+WXRELEASE_NODOT="${WXRELEASE//./}"		# 34-gtk3
+WXRELEASE_NODOTSLASH="${WXRELEASE//-/}"	# 34gtk3
 
 DESCRIPTION="GTK version of wxWidgets, a cross-platform C++ GUI toolkit"
 HOMEPAGE="https://wxwidgets.org/"
@@ -32,45 +32,45 @@ RESTRICT="!test? ( test ) mirror"
 
 RDEPEND="
 	>=app-eselect/eselect-wxwidgets-20131230
-	dev-libs/expat[${MULTILIB_USEDEP}]
-	dev-libs/libpcre2[pcre16,pcre32,unicode,${MULTILIB_USEDEP}]
-	sdl? ( media-libs/libsdl2[${MULTILIB_USEDEP}] )
-	curl? ( net-misc/curl[${MULTILIB_USEDEP}] )
-	lzma? ( app-arch/xz-utils[${MULTILIB_USEDEP}] )
+	dev-libs/expat
+	dev-libs/libpcre2[pcre16,pcre32,unicode]
+	sdl? ( media-libs/libsdl2 )
+	curl? ( net-misc/curl )
+	lzma? ( app-arch/xz-utils )
 	gui? (
-		>=dev-libs/glib-2.22:2[${MULTILIB_USEDEP}]
-		media-libs/libjpeg-turbo:=[${MULTILIB_USEDEP}]
-		media-libs/libpng:0=[${MULTILIB_USEDEP}]
-		virtual/zlib[${MULTILIB_USEDEP}]
-		x11-libs/cairo[${MULTILIB_USEDEP}]
-		>=x11-libs/gtk+-3.24.41-r1:3[wayland?,X?,${MULTILIB_USEDEP}]
-		x11-libs/gdk-pixbuf:2[${MULTILIB_USEDEP}]
+		>=dev-libs/glib-2.22:2
+		media-libs/libjpeg-turbo:=
+		media-libs/libpng:0=
+		virtual/zlib
+		x11-libs/cairo
+		>=x11-libs/gtk+-3.24.41-r1:3[wayland?,X?]
+		x11-libs/gdk-pixbuf:2
 		X? (
-			x11-libs/libSM[${MULTILIB_USEDEP}]
-			x11-libs/libX11[${MULTILIB_USEDEP}]
-			x11-libs/libXtst[${MULTILIB_USEDEP}]
-			x11-libs/libXxf86vm[${MULTILIB_USEDEP}]
+			x11-libs/libSM
+			x11-libs/libX11
+			x11-libs/libXtst
+			x11-libs/libXxf86vm
 		)
-		media-libs/fontconfig[${MULTILIB_USEDEP}]
-		x11-libs/pango[${MULTILIB_USEDEP}]
-		keyring? ( app-crypt/libsecret[${MULTILIB_USEDEP}] )
+		media-libs/fontconfig
+		x11-libs/pango
+		keyring? ( app-crypt/libsecret )
 		gstreamer? (
-			media-libs/gstreamer:1.0[${MULTILIB_USEDEP}]
-			media-libs/gst-plugins-base:1.0[${MULTILIB_USEDEP}]
-			media-libs/gst-plugins-bad:1.0[${MULTILIB_USEDEP}]
+			media-libs/gstreamer:1.0
+			media-libs/gst-plugins-base:1.0
+			media-libs/gst-plugins-bad:1.0
 		)
-		libnotify? ( x11-libs/libnotify[${MULTILIB_USEDEP}] )
+		libnotify? ( x11-libs/libnotify )
 		opengl? (
-			virtual/opengl[X?,${MULTILIB_USEDEP}]
-			wayland? ( dev-libs/wayland[${MULTILIB_USEDEP}] )
+			virtual/opengl[X?]
+			wayland? ( dev-libs/wayland )
 		)
 		spell? ( app-text/gspell:= )
-		tiff? ( media-libs/tiff:=[${MULTILIB_USEDEP}] )
+		tiff? ( media-libs/tiff:= )
 		webkit? ( net-libs/webkit-gtk:4.1= )
 	)
 "
 DEPEND="${RDEPEND}
-	opengl? ( virtual/glu[${MULTILIB_USEDEP}] )
+	opengl? ( virtual/glu )
 	X? ( x11-base/xorg-proto )
 "
 BDEPEND="
@@ -87,81 +87,42 @@ BDEPEND="
 # I'm missing something.  This is an automagic header dep, though.
 
 PATCHES=(
-	#"${WORKDIR}"/wxGTK-3.0.5_p20210214/
 	"${FILESDIR}/${PN}-3.2.8-gtk3-translation-domain.patch"
-	#"${FILESDIR}"/wxGTK-ignore-c++-abi.patch #676878
-	"${FILESDIR}/${PN}-3.3.1-configure-tests.patch"
-	"${FILESDIR}/${PN}-3.3.2-wayland-control.patch"
-	"${FILESDIR}/${PN}-3.2.1-prefer-lib64-in-tests.patch"
+	"${FILESDIR}/${PN}-3.4.0-wayland-control.patch"
 	"${FILESDIR}/${PN}-3.2.5-dont-break-flags.patch"
 )
 
 src_prepare() {
-	default
-
-	# find . -iname Makefile.in -not -path ./samples'/*' \
-	#        | xargs grep -l WX_RELEASE
-	local versioned_makefiles=(
-		./tests/benchmarks/Makefile.in
-		./tests/Makefile.in
-		./utils/wxrc/Makefile.in
-		./utils/helpview/src/Makefile.in
-		./utils/hhp2cached/Makefile.in
-		./utils/screenshotgen/src/Makefile.in
-		./utils/ifacecheck/src/Makefile.in
-		./Makefile.in
-		./demos/life/Makefile.in
-		./demos/bombs/Makefile.in
-		./demos/fractal/Makefile.in
-		./demos/forty/Makefile.in
-		./demos/poem/Makefile.in
-	)
-
-	# Versionating
-	sed -i \
-		-e "s:\(WX_RELEASE = \).*:\1${WXRELEASE}:"\
-		-e "s:\(WX_RELEASE_NODOT = \).*:\1${WXRELEASE_NODOT}:"\
-		-e "s:\(WX_VERSION = \).*:\1${WXVERSION}:"\
-		-e "s:aclocal):aclocal/wxwin${WXRELEASE_NODOT}.m4):" \
-		"${versioned_makefiles[@]}" || die
-
-	sed -i \
-		-e "s:\(WX_VERSION=\).*:\1${WXVERSION}:" \
-		-e "s:\(WX_RELEASE=\).*:\1${WXRELEASE}:" \
-		-e "s:\(WX_SUBVERSION=\).*:\1${WXSUBVERSION}:" \
-		configure || die
+	use !elibc_glibc && eapply "${FILESDIR}/${PN}-3.4.0-musl-locale.patch"
+	cmake_src_prepare
 }
 
-multilib_src_configure() {
+src_configure() {
 	# defang automagic dependencies, bug #927952
-	use wayland || append-cppflags -DGENTOO_GTK_HIDE_WAYLAND -DGENTOO_GTK_HIDE_X11
-	use X || append-cppflags -DGENTOO_GTK_HIDE_X11 -DGENTOO_GTK_HIDE_WAYLAND
-	#use wayland || append-cflags -DGENTOO_GTK_HIDE_WAYLAND -DGENTOO_GTK_HIDE_X11
-	#use X || append-cflags -DGENTOO_GTK_HIDE_WAYLAND -DGENTOO_GTK_HIDE_X11
+	use wayland || append-cppflags -DGENTOO_GTK_HIDE_WAYLAND
+	use gui || append-cppflags -DGENTOO_GTK_HIDE_X11
 
 	# Workaround for bug #915154
 	append-ldflags $(test-flags-CCLD -Wl,--undefined-version)
 
 	# X independent options
-	local myeconfargs=(
-		--with-zlib=sys
-		--with-expat=sys
-		--disable-compat30
-		--disable-compat32
-		--enable-xrc
-		--disable-symver
-		$(use_with sdl)
-		$(use_with lzma liblzma)
+	local mycmakeargs=(
+		-DwxUSE_ZLIB=sys
+		-DwxUSE_EXPAT=sys
+		-DwxUSE_XRC=ON
+		#--disable-symver
+		-DwxUSE_LIBSDL=$(usex sdl)
+		-DwxUSE_LIBLZMA=$(usex lzma)
 		# Currently defaults to curl, could change.  Watch the VDB!
-		$(use_enable curl webrequest)
+		-DwxUSE_LIBCURL=$(usex curl)
 
 		# PCHes are unstable and are disabled in-tree where possible
 		# See bug #504204
 		# Commits 8c4774042b7fdfb08e525d8af4b7912f26a2fdce, fb809aeadee57ffa24591e60cfb41aecd4823090
-		$(use_enable pch precomp-headers)
+		-DwxUSE_PCH=$(usex pch)
 
 		# Don't hard-code libdir's prefix for wx-config
-		--libdir='${prefix}'/$(get_libdir)
+		#--libdir='${prefix}'/$(get_libdir)
 	)
 
 	# By default, we now build with the GLX GLCanvas because some software like
@@ -180,7 +141,7 @@ multilib_src_configure() {
 	#
 	# Check that the macro wxUSE_GLCANVAS_EGL is set to 1.
 	#
-	use X && myeconfargs+=( "--disable-glcanvasegl" )
+	use X && mycmakeargs+=( -DwxUSE_GLCANVAS_EGL=OFF )
 
 	# debug in >=2.9
 	# there is no longer separate debug libraries (gtk2ud)
@@ -189,38 +150,37 @@ multilib_src_configure() {
 	# apps can disable these features by building w/ -NDEBUG or wxDEBUG_LEVEL_0.
 	# http://docs.wxwidgets.org/3.0/overview_debugging.html
 	# https://groups.google.com/group/wx-dev/browse_thread/thread/c3c7e78d63d7777f/05dee25410052d9c
-	use debug && myeconfargs+=( --enable-debug=max )
+	use debug &&  mycmakeargs+=( -DwxUSE_DEBUG_INFO=ON)
+	CMAKE_BUILD_TYPE=Release
 
 	# wxGTK options
 	#   --enable-graphics_ctx - needed for webkit, editra
 	#   --without-gnomevfs - bug #203389
-	use gui && myeconfargs+=(
-		--enable-graphics_ctx
-		--with-gtkprint
-		--enable-gui
-		--with-gtk=3
-		--with-libpng=sys
-		--with-libjpeg=sys
+	use gui && mycmakeargs+=(
+		-DwxUSE_GRAPHICS_CONTEXT=ON
+		-DwxUSE_GTKPRINT=ON
+		-DwxUSE_GUI=ON
+		-DwxBUILD_TOOLKIT=gtk3
+		-DwxUSE_LIBJPEG=sys
+		-DwxUSE_LIBPNG=sys
 
 		# Choosing to enable this unconditionally seems fair, pcre2 is
 		# almost certain to be installed.
-		--with-regex=sys
-		--without-gnomevfs
-		$(use_enable gstreamer mediactrl)
-		$(multilib_native_use_enable webkit webview)
-		$(use_with libnotify)
-		$(use_with opengl)
-		$(use_with tiff libtiff sys)
-		$(use_enable keyring secretstore)
-		$(use_enable spell spellcheck)
-		$(use_enable test tests)
-		$(use_enable wayland)
-		$(use_with X x)
-		$(use_with X x11)
+		-DwxUSE_REGEX=sys
+		-DwxUSE_LIBGNOMEVFS=OFF
+		-DwxUSE_MEDIACTRL=$(usex gstreamer)
+		-DwxUSE_WEBVIEW=$(usex webkit)
+		-DwxUSE_LIBNOTIFY=$(usex libnotify)
+		-DwxUSE_OPENGL=$(usex opengl)
+		-DwxUSE_LIBTIFF=$(usex tiff sys OFF)
+		-DwxUSE_SECRETSTORE=$(usex keyring ON OFF)
+		-DwxUSE_SPELLCHECK=$(usex spell)
+		-DwxUSE_TESTS_SUBDIR=$(usex test)
+		-DwxUSE_WAYLAND=$(usex wayland)
 	)
 
 	# wxBase options
-	! use gui && myeconfargs+=( --disable-gui )
+	! use gui && mycmakeargs+=( -DwxUSE_GUI=OFF )
 
 	# wxWidgets installs a configuration file with a reference to EGREP.
 	# Autoconf discovers these programs via full paths, which is
@@ -233,10 +193,10 @@ multilib_src_configure() {
 	export ac_cv_path_GREP="grep"
 	export ac_cv_path_lt_DD="dd"
 
-	ECONF_SOURCE="${S}" econf "${myeconfargs[@]}"
+	cmake_src_configure
 }
 
-multilib_src_test() {
+src_test() {
 	pushd tests >/dev/null || die
 
 	emake
@@ -247,7 +207,7 @@ multilib_src_test() {
 	popd >/dev/null || die
 }
 
-multilib_src_install_all() {
+src_install() {
 	cd docs || die
 	dodoc changes.txt readme.txt
 	newdoc base/readme.txt base_readme.txt
@@ -255,20 +215,6 @@ multilib_src_install_all() {
 
 	use doc && HTML_DOCS=( "${WORKDIR}"/wxWidgets-${PV}-docs-html/. )
 	einstalldocs
-
-	# Unversioned links
-	rm "${ED}"/usr/bin/wx-config || die
-	rm "${ED}"/usr/bin/wxrc || die
-	# wxwin.m4 is owned by eselect-wxwidgets
-	#mv "${ED}"/usr/share/aclocal/wxwin.m4 "${ED}"/usr/share/aclocal/wxwin"${WXRELEASE_NODOT}".m4 || die
-
-	# version bakefile presets
-	pushd "${ED}"/usr/share/bakefile/presets >/dev/null || die
-	local f
-	for f in wx*; do
-		mv "${f}" "${f/wx/wx${WXRELEASE_NODOTSLASH}}" || die
-	done
-	popd >/dev/null || die
 }
 
 pkg_postinst() {

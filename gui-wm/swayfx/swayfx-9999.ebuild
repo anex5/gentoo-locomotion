@@ -17,7 +17,7 @@ else
 	#COMMIT="93bbe6a1ff0d378bf5b7c277281c874353643efd"
 	SRC_URI="https://github.com/WillPower3309/swayfx/archive/${MY_PV}.tar.gz -> ${P}.gh.tar.gz"
 	#	https://github.com/WillPower3309/swayfx/archive/${MY_PV}.tar.gz.sig -> ${P}.tar.gz.sig"
-	KEYWORDS="amd64 arm64 ~arm ~loong ~ppc64 ~riscv ~x86"
+	KEYWORDS="amd64 ~arm arm64 ~loong ~ppc64 ~riscv ~x86"
 	#S="${WORKDIR}/${PN}-${COMMIT}"
 	SCENEFX_PV=0.5.0
 fi
