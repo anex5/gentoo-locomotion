@@ -35,6 +35,8 @@ RDEPEND="${DEPEND}
 PATCHES=(
 	"${FILESDIR}/${PN}-2.5.0-reload-menu-on-history-cmd.patch"
 	"${FILESDIR}/${PN}-2.5.0-add-to-history-hint.patch"
+	"${FILESDIR}/${PN}-2.5.0-fix-respect-calc-command-history-PR149.patch"
+	"${FILESDIR}/${PN}-2.5.0-fix-underflow-output-segfault.patch"
 )
 
 DOCS=( CHANGELOG.md README.md )

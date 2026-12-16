@@ -1,0 +1,34 @@
+From 79e680c6d155bd50edef2c1e9e0a289152f527a5 Mon Sep 17 00:00:00 2001
+From: rootatoskr <bkb.hp@proton.me>
+Date: Sun, 4 Oct 2026 22:11:40 +0200
+Subject: [PATCH] fix: don't underflow output length when qalc prints nothing
+
+process_cb strips the trailing newline with g_strndup(stdout_buf,
+bytes_read - 1). When the qalc binary prints nothing, bytes_read is 0,
+the length underflows to G_MAXSIZE, g_strndup fails and returns NULL,
+and the next g_strrstr on last_result segfaults rofi.
+
+Strip the newline only when it is actually there. Real qalc always ends
+its output with one, so normal usage is unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/calc.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/src/calc.c b/src/calc.c
+index a5031e9..7bfcb24 100644
+--- a/src/calc.c
++++ b/src/calc.c
+@@ -730,7 +730,10 @@ static void process_cb(GObject *source_object, GAsyncResult *res,
+         error = NULL;
+     }
+ 
+-    *last_result = g_strndup(stdout_buf, bytes_read - 1);
++    if (bytes_read > 0 && stdout_buf[bytes_read - 1] == '\n') {
++        bytes_read--;
++    }
++    *last_result = g_strndup(stdout_buf, bytes_read);
+     g_input_stream_close(stdout_stream, NULL, &error);
+ 
+     if (error != NULL) {
