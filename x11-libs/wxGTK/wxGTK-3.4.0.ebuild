@@ -150,7 +150,7 @@ src_configure() {
 	# apps can disable these features by building w/ -NDEBUG or wxDEBUG_LEVEL_0.
 	# http://docs.wxwidgets.org/3.0/overview_debugging.html
 	# https://groups.google.com/group/wx-dev/browse_thread/thread/c3c7e78d63d7777f/05dee25410052d9c
-	use debug &&  mycmakeargs+=( -DwxUSE_DEBUG_INFO=ON)
+	use debug && mycmakeargs+=( -DwxUSE_DEBUG_INFO=ON)
 	CMAKE_BUILD_TYPE=Release
 
 	# wxGTK options
@@ -208,6 +208,7 @@ src_test() {
 }
 
 src_install() {
+	cmake_src_install
 	cd docs || die
 	dodoc changes.txt readme.txt
 	newdoc base/readme.txt base_readme.txt
@@ -215,6 +216,10 @@ src_install() {
 
 	use doc && HTML_DOCS=( "${WORKDIR}"/wxWidgets-${PV}-docs-html/. )
 	einstalldocs
+
+	# Unversioned links
+	rm "${ED}"/usr/bin/wx-config || die
+	rm "${ED}"/usr/bin/wxrc || die
 }
 
 pkg_postinst() {

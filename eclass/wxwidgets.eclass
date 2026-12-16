@@ -38,6 +38,7 @@ _WXWIDGETS_ECLASS=1
 case ${WX_GTK_VER} in
 	3.2-gtk3) ;;
 	3.3-gtk3) ;;
+	3.4-gtk3) ;;
 	"") die "WX_GTK_VER not declared" ;;
 	*)  die "Invalid WX_GTK_VER: must be set to a valid wxGTK SLOT ('3.2-gtk3')" ;;
 esac
@@ -76,7 +77,7 @@ setup-wxwidgets() {
 	# Older versions used e.g. 'gtk3-unicode-3.2-gtk3', while we've
 	# migrated to the upstream layout of 'gtk3-unicode-3.2' for newer
 	# versions when fixing bug #955936.
-	if has_version -d "<x11-libs/wxGTK-3.3.2:3.3-gtk3"; then
+	if has_version -d "<x11-libs/wxGTK-3.2.8.1:3.2-gtk3"; then
 		wxconf="${wxtoolkit}-unicode-${WX_GTK_VER}"
 	else
 		wxconf="${wxtoolkit}-unicode-${WX_GTK_VER%%-*}"

@@ -3,29 +3,28 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{10..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 
 MY_PN="OpenSfM"
 
 #DISTUTILS_USE_SETUPTOOLS=no
-DISTUTILS_USE_PEP517=setuptools
+DISTUTILS_USE_PEP517=scikit-build-core
 DISTUTILS_EXT=1
-inherit cmake distutils-r1 flag-o-matic
+inherit distutils-r1 flag-o-matic
 
 DESCRIPTION="Open source Structure-from-Motion pipeline"
 HOMEPAGE="https://www.opensfm.org"
 
 if [[ ${PV} = *9999 ]]; then
 	inherit git-r3
-	EGIT_REPO_URI="https://github.com/mapillary/${MY_PN}"
-	EGIT_SUBMODULES=( '*' '-opensfm/src/third_party/pybind11' )
+	EGIT_REPO_URI="https://github.com/${MY_PN}/${MY_PN}"
+	#EGIT_SUBMODULES=( '*' '-opensfm/src/third_party/pybind11' )
 	EGIT_BRANCH="main"
-	KEYWORDS=""
 	CERES_PV=2.3.0
 else
-	SRC_URI="https://github.com/mapillary/${MY_PN}/archive/v${PV}/${P}.tar.gz -> ${P}.tar.gz"
-	KEYWORDS="~amd64 ~x86 ~arm64 ~arm"
-	CERES_PV=2.1.0
+	SRC_URI="https://github.com/${MY_PN}/${MY_PN}/archive/v${PV}/${P}.tar.gz -> ${P}.gh.tar.gz"
+	#KEYWORDS="~amd64 ~arm ~arm64 ~x86"
+	CERES_PV=2.3.0
 	S=${WORKDIR}/${MY_PN}-${PV}
 fi
 
@@ -92,70 +91,19 @@ src_prepare() {
 	use doc || sed -i -e "/from sphinx\.setup_command import BuildDoc/d" -e "/\"build_doc\": BuildDoc\,/d" setup.py || die "Sed failed"
 	sed -e '/"bin\/opensfm"\,/a		"bin\/opensfm_main\.py",' -i setup.py || die "Sed failed"
 	sed -e "s/\(\"-DPYTHON_EXECUTABLE=\)\" + sys.executable/\1${EPREFIX}\/usr\/bin\/${EPYTHON}\"/" -i setup.py || die "Sed failed"
-	# Include system python headers
-	#sed -e "/add_subdirectory(third_party\/akaze)/a include_directories($(python_get_includedir))" -i opensfm/src/CMakeLists.txt || die "Sed failed"
-	# Unbundle vlfeat
-	#sed -e '/add_definitions(-DVL_DISABLE_AVX)/d' -e '/add_definitions(-DINPLACE_VLFEAT)/d' \
-	#	-e '/include_directories(third_party\/vlfeat)/d' -e "s/add_subdirectory(third_party\/vlfeat)/find_library (VLFEAT_LIB vl NAMES libvl PATHS \"\/usr\/$(get_libdir)\" REQUIRED)/" \
-	#	-i opensfm/src/CMakeLists.txt || die "Sed failed"
-	#sed -e '/target_link_libraries(/,/)/ s/vl$/\$\{VLFEAT_LIB\}/g' -i opensfm/src/features/CMakeLists.txt || die "Sed failed"
-	#rm -rf "opensfm/src/third_party/vlfeat" || die
-
-	# Unbundle akaze
-	#sed -e '/include_directories(third_party\/akaze)/d' -e "s/add_subdirectory(third_party\/akaze)/find_library (AKAZE_LIB akaze NAMES libAKAZE\.so PATHS \"\/usr\/$(get_libdir)\" REQUIRED)/" \
-#		-i opensfm/src/CMakeLists.txt || die "Sed failed"
-#	sed -e '/target_link_libraries(.*features/,/)/ s/akaze$/\$\{AKAZE_LIB\}/' \
-#		-e '/target_link_libraries(features/,/)/ { /)/a target_include_directories(features PRIVATE /usr/include/akaze)' -e '}' \
-#		-e '/target_link_libraries(pyfeatures/,/)/ { /)/a target_include_directories(pyfeatures PRIVATE /usr/include/akaze)' -e '}' \
-#		-i opensfm/src/features/CMakeLists.txt || die "Sed failed"
-#	sed -e 's/third_party\/akaze\/lib\/AKAZE\.h/akaze\/AKAZE\.h/g' -i opensfm/src/features/{akaze_bind.h,src/akaze_bind.cc} || die "Sed failed"
-#	rm -rf "opensfm/src/third_party/akaze" || die
-
-	if [[ ${PV} = *9999 ]]; then
-		#Enable cxx17 as CERES-2.0 req it
-		sed -e "s|\(set(CMAKE_CXX_STANDARD \)14|\117|" -i opensfm/src/CMakeLists.txt || die "Sed failed"
-		# Unbundle pybind11
-		sed	-e "s|add_subdirectory(third_party\/pybind11)|find_package (pybind11 CONFIG REQUIRED)|" -i opensfm/src/CMakeLists.txt || die "Sed failed"
-		sed -e "/^target_link_libraries(/,/)/s|pybind11|pybind11::pybind11|g" -i opensfm/src/{bundle,dense,features,foundation,geometry,robust,sfm,geo,map}/CMakeLists.txt || die "Sed failed"
-		#eapply "${FILESDIR}/opensfm-fix-vl-src-path.patch"
-		eapply "${FILESDIR}/opensfm-fix-hahog-vl-covdet.patch"
-	else
-		#Enable cxx17 as CERES-2.0 req it
-		sed -e "s|\(set(CMAKE_CXX_STANDARD \)11|\114|" -i opensfm/src/CMakeLists.txt || die "Sed failed"
-		#unbundle pybind11
-		sed	-e "s|add_subdirectory(third_party\/pybind11)|find_package (pybind11 CONFIG REQUIRED)|" -i opensfm/src/CMakeLists.txt || die "Sed failed"
-		sed -e "/^target_link_libraries(/,/)/s|pybind11|pybind11::pybind11|g" -i opensfm/src/{dense,features,foundation,geometry,robust,sfm}/CMakeLists.txt || die "Sed failed"
-	fi
-	rm -rf "opensfm/src/third_party/pybind11" || die
 
 	# Build C extension with gentoo cmake eclass
 	sed -e "/^configure_c_extension()$/d" -i setup.py || die "Sed failed"
 	sed -e "/^build_c_extension()$/d" -i setup.py || die "Sed failed"
 
-	CMAKE_USE_DIR="${S}/opensfm/src"
-	cmake_src_prepare
 	distutils-r1_src_prepare
 }
 
 src_configure() {
-	local mycmakeargs=(
-		-DCMAKE_CXX_STANDARD_REQUIRED=ON
-		-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=$(usex lto)
-		-DCMAKE_INSTALL_PREFIX="${EPREFIX}/usr"
-		-DCMAKE_POLICY_DEFAULT_CMP0057="NEW"
-		-DCMAKE_POLICY_DEFAULT_CMP0069="NEW" # Enable CMake lto
-		-DCMAKE_POLICY_DEFAULT_CMP0148="OLD" # Enable Cmake FindPython for pybind11
-		-DPYBIND11_FINDPYTHON=ON
-		-DCMAKE_SKIP_RPATH=ON
-		-DOPENSFM_BUILD_TESTS="$(usex test)"
-	)
-	CMAKE_BUILD_TYPE=$(usex debug RelWithDebInfo Release)
-	cmake_src_configure
 	distutils-r1_src_configure
 }
 
 src_compile() {
-	cmake_src_compile
 	distutils-r1_src_compile
 }
 

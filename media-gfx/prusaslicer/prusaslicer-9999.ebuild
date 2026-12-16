@@ -3,7 +3,7 @@
 
 EAPI=8
 
-WX_GTK_VER="3.2-gtk3"
+WX_GTK_VER="3.4-gtk3"
 MY_PN="PrusaSlicer"
 MY_PV="$(ver_rs 3 -)"
 
@@ -55,7 +55,6 @@ CDEPEND="
 	gui? (
 		x11-libs/gtk+:3
 		x11-libs/wxGTK:${WX_GTK_VER}=[opengl,webkit]
-		net-libs/webkit-gtk:4.1
 		virtual/opengl
 	)
 	media-libs/nanosvg:=
