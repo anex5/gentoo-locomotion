@@ -4,7 +4,7 @@
 EAPI=8
 
 # Using Gentoos firefox patches as system libraries and lto are quite nice
-FIREFOX_PATCHSET="firefox-162-patches-02.tar.xz"
+FIREFOX_PATCHSET="firefox-162-patches-03.tar.xz"
 
 LLVM_COMPAT=( 22 23 )
 
@@ -24,7 +24,7 @@ WASI_SDK_LLVM_VER=23
 
 MOZ_ESR=
 
-MOZ_PV=162.0
+MOZ_PV=162.0.1
 MOZ_PV_SUFFIX=
 if [[ ${PV} =~ (_(alpha|beta|rc).*)$ ]] ; then
 	MOZ_PV_SUFFIX=${BASH_REMATCH[1]}

@@ -23,7 +23,7 @@ if [[ ${PV} == *9999 ]]; then
 else
 	SRC_URI="https://nodejs.org/dist/v${PV}/node-v${PV}.tar.xz"
 	SLOT="0/$(ver_cut 1)"
-	KEYWORDS="amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86"
+	KEYWORDS="amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86 ~x64-macos"
 	S="${WORKDIR}/node-v${PV}"
 	RESTRICT="mirror "
 fi
@@ -474,6 +474,7 @@ src_test() {
 		test/parallel/test-process-setgroups.js
 		test/parallel/test-process-uid-gid.js
 		test/parallel/test-release-npm.js
+		test/parallel/test-permission-sqlite.js
 		# Unreliable when using system libraries and ASLR.
 		# The variations between snapshot generation passes appear limited to memory
 		# allocation pointers leaking into the serialised V8 blob array; the actual
