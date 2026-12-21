@@ -33,7 +33,6 @@ RESTRICT="
 
 # Upstream build scripts invoke the Lua interpreter
 BDEPEND="${LUA_DEPS}
-	>=dev-util/gperf-3.1
 	>=sys-devel/gettext-0.20.1
 	virtual/libiconv
 	virtual/libintl
@@ -43,7 +42,7 @@ BDEPEND="${LUA_DEPS}
 # new dependency bounds and so on on bumps (obviously adjust for right branch/tag).
 # List of required tree-sitter parsers is taken from cmake.deps/deps.txt
 DEPEND="${LUA_DEPS}
-	>=dev-lua/luv-1.52.1[${LUA_SINGLE_USEDEP}]
+	>=dev-lua/luv-1.53.0[${LUA_SINGLE_USEDEP}]
 	$(lua_gen_cond_dep '
 		dev-lua/lpeg[${LUA_USEDEP}]
 		dev-lua/mpack[${LUA_USEDEP}]
@@ -51,16 +50,17 @@ DEPEND="${LUA_DEPS}
 	$(lua_gen_cond_dep '
 		dev-lua/LuaBitOp[${LUA_USEDEP}]
 	' lua5-{1,2})
-	>=dev-libs/libutf8proc-2.11.3:=[-cjk]
-	>=dev-libs/libuv-1.52.1:=
+	>=dev-libs/libutf8proc-2.12.0:=[-cjk]
+	>=dev-libs/libuv-1.53.0:=
 	=dev-libs/tree-sitter-0.27*:=
 	=dev-libs/tree-sitter-c-0.24.2*
+	=dev-libs/tree-sitter-diff-0.2*
 	=dev-libs/tree-sitter-lua-0.5*
 	=dev-libs/tree-sitter-markdown-0.5*
 	=dev-libs/tree-sitter-query-0.8*
 	=dev-libs/tree-sitter-vim-0.8*
 	=dev-libs/tree-sitter-vimdoc-4*
-	>=dev-libs/unibilium-2.1.2:0=
+	>=dev-libs/unibilium-2.1.4:0=
 "
 #=dev-util/uncrustify-0.81*
 RDEPEND="
@@ -115,7 +115,7 @@ src_install() {
 
 	# symlink tree-sitter parsers
 	dodir /usr/share/nvim/runtime
-	for parser in c lua markdown markdown_inline query vim vimdoc; do
+	for parser in c diff lua markdown markdown_inline query vim vimdoc; do
 		dosym ../../../../$(get_libdir)/libtree-sitter-${parser/_/-}.so /usr/share/nvim/runtime/parser/${parser}.so
 	done
 
