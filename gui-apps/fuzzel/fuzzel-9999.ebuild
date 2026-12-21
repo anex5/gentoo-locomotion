@@ -18,9 +18,9 @@ else
 	RESTRICT="mirror "
 fi
 
+LICENSE="MIT"
 SLOT="0"
 IUSE="man completions png svg test"
-LICENSE="MIT"
 RESTRICT+="!test? ( test )"
 
 DEPEND="
