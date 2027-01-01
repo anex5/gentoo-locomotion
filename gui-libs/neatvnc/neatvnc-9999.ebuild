@@ -9,8 +9,8 @@ DESCRIPTION="Liberally licensed VNC server library with a clean interface"
 HOMEPAGE="https://github.com/any1/neatvnc/"
 
 if [[ ${PV} == 9999 ]]; then
-	inherit git-r3
 	EGIT_REPO_URI="https://github.com/any1/neatvnc.git"
+	inherit git-r3
 else
 	COMMIT="3e52615472af85b606d222e567b76b0ad270a91a"
 	SRC_URI="https://github.com/any1/neatvnc/archive/${COMMIT}.tar.gz -> ${P}-${COMMIT:0:7}.gh.tar.gz"
