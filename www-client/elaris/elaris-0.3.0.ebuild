@@ -619,7 +619,7 @@ LICENSE+="
 "
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
-IUSE="hot ladybird-bridge gui"
+IUSE="+hot ladybird-bridge +gui"
 
 RESTRICT="mirror"
 
@@ -651,12 +651,10 @@ src_install() {
 		local sz
 		for sz in 16 24 32 48 64 128 256 512; do
 			doicon -s "${sz}" \
-				"packaging/linux/icon/hicolor/${sz}x${sz}/apps/org.elarisbrowser.Elaris.png"
+				"packaging/linux/icons/hicolor/${sz}x${sz}/apps/org.elarisbrowser.Elaris.png"
 		done
-		if [[ -f packaging/linux/icon/hicolor/scalable/apps/org.elarisbrowser.Elaris.svg ]]; then
-			doicon -s scalable \
-				packaging/linux/icon/hicolor/scalable/apps/org.elarisbrowser.Elaris.svg
-		fi
+		doicon -s scalable \
+			packaging/linux/icons/hicolor/scalable/apps/org.elarisbrowser.Elaris.svg
 	fi
 }
 
@@ -667,3 +665,4 @@ pkg_postinst() {
 pkg_postrm() {
 	xdg_pkg_postrm
 }
+
